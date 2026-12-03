@@ -75,6 +75,44 @@
     "path": "./skills/acquisition/ad-delivery-analysis"
   },
   {
+    "id": "ae-chart-chooser",
+    "name": "ae-chart-chooser",
+    "display_name": "Chart Chooser",
+    "description": "Pick the right ThinkingEngine analysis model and chart type for a report or dashboard.",
+    "category": "analysis-guides",
+    "category_display_name": "分析方法",
+    "tags": [
+      "chart-type",
+      "data-visualization",
+      "thinkingengine",
+      "graphShape",
+      "report-dashboard"
+    ],
+    "cluster_versions": [
+      "6.0",
+      "6.1"
+    ],
+    "i18n": {
+      "zh": {
+        "name": "图表选择器",
+        "description": "为报表或仪表盘选择合适的 ThinkingEngine 分析模型与图表类型。"
+      },
+      "en": {
+        "name": "Chart Chooser",
+        "description": "Pick the right ThinkingEngine analysis model and chart type for a report or dashboard."
+      },
+      "ja": {
+        "name": "チャート選択",
+        "description": "レポートやダッシュボードに適した ThinkingEngine の分析モデルとチャートタイプを選びます。"
+      },
+      "ko": {
+        "name": "차트 선택기",
+        "description": "보고서나 대시보드에 적합한 ThinkingEngine 분석 모델과 차트 유형을 선택합니다."
+      }
+    },
+    "path": "./skills/analysis-guides/ae-chart-chooser"
+  },
+  {
     "id": "ae-data-delay-troubleshooter",
     "name": "ae-data-delay-troubleshooter",
     "display_name": "AE Data Delay Troubleshooter",
@@ -355,6 +393,45 @@
     "path": "./skills/analysis-guides/ae-kb-bootstrap"
   },
   {
+    "id": "ae-physical-property-governance",
+    "name": "ae-physical-property-governance",
+    "display_name": "Physical Property Governance",
+    "description": "Audit physical event-property reporting and optionally flag unavailable user properties.",
+    "category": "data-troubleshooting",
+    "category_display_name": "数据排障",
+    "tags": [
+      "property-governance",
+      "zombie-property",
+      "stopped-reporting",
+      "tracking-definition",
+      "event-property",
+      "user-property"
+    ],
+    "cluster_versions": [
+      "6.0",
+      "6.1"
+    ],
+    "i18n": {
+      "zh": {
+        "name": "物理属性治理",
+        "description": "巡检物理事件属性的上报情况，可选标记实时不可用的用户属性。"
+      },
+      "en": {
+        "name": "Physical Property Governance",
+        "description": "Audit physical event-property reporting and optionally flag unavailable user properties."
+      },
+      "ja": {
+        "name": "物理プロパティガバナンス",
+        "description": "物理イベントプロパティの送信状況を監査し、必要に応じてリアルタイムで利用できないユーザープロパティを特定します。"
+      },
+      "ko": {
+        "name": "물리 속성 거버넌스",
+        "description": "물리 이벤트 속성의 수집 상태를 점검하고, 필요하면 실시간으로 사용할 수 없는 사용자 속성을 표시합니다."
+      }
+    },
+    "path": "./skills/data-troubleshooting/ae-physical-property-governance"
+  },
+  {
     "id": "ae-risk-monitoring",
     "name": "ae-risk-monitoring",
     "display_name": "AE Risk Monitoring",
@@ -475,6 +552,52 @@
     "path": "./skills/automation/ae-scheduled-push"
   },
   {
+    "id": "ae-subscription-app-analytics",
+    "name": "ae-subscription-app-analytics",
+    "display_name": "Subscription App Analytics",
+    "description": "Analyze subscription app health, conversion, renewal and churn, revenue and unit economics, and diagnose subscription data discrepancies.",
+    "category": "monetization",
+    "category_display_name": "商业化与付费",
+    "tags": [
+      "subscription",
+      "iap",
+      "subscription-analytics",
+      "trial-conversion",
+      "renewal",
+      "churn",
+      "ltv",
+      "arpu",
+      "arppu",
+      "cac",
+      "roi",
+      "channel-quality",
+      "subscription-diagnosis"
+    ],
+    "cluster_versions": [
+      "6.0",
+      "6.1"
+    ],
+    "i18n": {
+      "zh": {
+        "name": "订阅应用分析",
+        "description": "分析订阅应用的健康状况、转化漏斗、续订与流失、收入与单元经济，并诊断订阅数据异常。"
+      },
+      "en": {
+        "name": "Subscription App Analytics",
+        "description": "Analyze subscription app health, conversion, renewal and churn, revenue and unit economics, and diagnose subscription data discrepancies."
+      },
+      "ja": {
+        "name": "サブスクリプションアプリ分析",
+        "description": "サブスクリプションアプリの健全性、コンバージョン、更新・解約、収益・ユニットエコノミクスを分析し、サブスクリプションデータの不整合を診断します。"
+      },
+      "ko": {
+        "name": "구독 앱 분석",
+        "description": "구독 앱의 상태, 전환, 갱신·이탈, 수익·유닛 이코노믹스를 분석하고 구독 데이터 불일치를 진단합니다."
+      }
+    },
+    "path": "./skills/monetization/ae-subscription-app-analytics"
+  },
+  {
     "id": "ae-tag-dataops-optimization",
     "name": "ae-tag-dataops-optimization",
     "display_name": "Historical Scan Optimization for Local Tags",
@@ -550,6 +673,48 @@
       }
     },
     "path": "./skills/analysis-guides/ae-tag-history-version"
+  },
+  {
+    "id": "ae-tag-incremental-update",
+    "name": "ae-tag-incremental-update",
+    "display_name": "AE Tag Incremental Update",
+    "description": "Convert AE tags that rescan event history into daily incremental SQL tags for first/last occurrence, cumulative count or amount, and extrema.",
+    "category": "performance",
+    "category_display_name": "业务表现与性能",
+    "tags": [
+      "incremental-sql-tag",
+      "tag-optimization",
+      "ae-cli",
+      "sql-tag",
+      "history-scan-reduction",
+      "daily-refresh",
+      "first-last-occurrence",
+      "cumulative-amount",
+      "extrema"
+    ],
+    "cluster_versions": [
+      "6.0",
+      "6.1"
+    ],
+    "i18n": {
+      "zh": {
+        "name": "AE 标签增量更新",
+        "description": "将重复扫描事件历史的 AE 标签改造为每日增量计算的 SQL 标签，适用于首次/末次发生、累计次数或金额及极值类标签。"
+      },
+      "en": {
+        "name": "AE Tag Incremental Update",
+        "description": "Convert AE tags that rescan event history into daily incremental SQL tags for first/last occurrence, cumulative count or amount, and extrema."
+      },
+      "ja": {
+        "name": "AEタグ増分更新",
+        "description": "イベント履歴を繰り返しスキャンするAEタグを、初回・最終発生、累計回数・金額、極値を日次で増分計算するSQLタグに変換します。"
+      },
+      "ko": {
+        "name": "AE 태그 증분 업데이트",
+        "description": "이벤트 이력을 반복 스캔하는 AE 태그를 일별 증분 SQL 태그로 전환해 최초·마지막 발생, 누적 횟수·금액과 극값을 계산합니다."
+      }
+    },
+    "path": "./skills/performance/ae-tag-incremental-update"
   },
   {
     "id": "ae-user-metric-quantile",

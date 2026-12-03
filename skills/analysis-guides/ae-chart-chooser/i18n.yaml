@@ -1,0 +1,12 @@
+zh:
+  name: 图表选择器
+  description: 为报表或仪表盘选择合适的 ThinkingEngine 分析模型与图表类型。
+en:
+  name: Chart Chooser
+  description: Pick the right ThinkingEngine analysis model and chart type for a report or dashboard.
+ja:
+  name: チャート選択
+  description: レポートやダッシュボードに適した ThinkingEngine の分析モデルとチャートタイプを選びます。
+ko:
+  name: 차트 선택기
+  description: 보고서나 대시보드에 적합한 ThinkingEngine 분석 모델과 차트 유형을 선택합니다.

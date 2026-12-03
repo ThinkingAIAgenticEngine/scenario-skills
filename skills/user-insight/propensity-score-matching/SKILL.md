@@ -1,12 +1,21 @@
 ---
 name: propensity-score-matching
-description: Trigger when game operations, marketing, product, or data teams need to estimate the incremental effect of a non-random campaign, offer, message, feature, channel, or intervention from user-level CSV, spreadsheet, database or warehouse, or AE/TE data. Validate pre-treatment covariates, estimate propensity scores, match comparable controls, diagnose overlap and balance, and return ATT, confidence bounds, matched users, and quality evidence. Do not use when a credible randomized experiment exists, treatment timing is unknown, or observed covariates cannot support a defensible comparison.
+description: Trigger when game operations, marketing, product, or data teams need to estimate the incremental effect of a non-random campaign, offer, message, feature, channel, or intervention from user-level CSV, spreadsheet, database or warehouse, or AE/TE data. Use propensity score matching (PSM) to build comparable cohorts, validate pre-treatment covariates, diagnose overlap and balance, and report matched users, quality evidence, and ATT with confidence bounds when the design and outcome coverage permit. The AE project workflow uses only verified AE project data retrieved through ae-cli. Do not use when a credible randomized experiment exists, treatment timing is unknown, or observed covariates cannot support a defensible comparison.
 version: 2.0.0
 ---
 
 # User Propensity Score Matching
 
-Estimate whether an operational intervention created incremental impact by comparing treated users with untreated users who looked similar before the intervention. Keep the workflow independent of any analytics platform. Operate read-only by default and never write cohorts, tags, tables, or reports back to a source system without explicit approval.
+Estimate whether an operational intervention created incremental impact by comparing treated users with untreated users who looked similar before the intervention. The general workflow accepts any source that supplies the documented user-level dataset. Operate read-only by default and never write cohorts, tags, tables, or reports back to a source system without explicit approval.
+
+## Choose the Data Path
+
+| User's data requirement | Workflow |
+|---|---|
+| Evaluate the intervention directly from verified AE project data using `ae-cli` | Follow the [AE project workflow](references/ae-project/workflow.md) from study design through reporting. It builds one complete eligible cohort with `ae-cli analysis adhoc export`, verifies the exported row count and run evidence, and reuses one fit for caliper sensitivity checks. If access, verified fields, or a complete export is unavailable, report the blocker and pause this workflow. |
+| Use an existing user-level dataset or build one from an authorized source | Follow the general workflow below. It accepts files, spreadsheets, databases, and other analytics platforms, including CSV exported from a suitable AE/TE report or query. |
+
+Honor the requested source. When the request leaves the source ambiguous, resolve it before querying. Use the chosen workflow's data contract, executable steps, quality gates, and reporting rules end to end. For either workflow, preview any requested write-back and obtain separate approval for the destination, identifiers, and create or overwrite behavior before changing an asset. Follow the [AE/TE write-back checks](references/ae-adapter.md#optional-write-back) for changes to AE/TE assets.
 
 ## What This Skill Solves
 
@@ -24,7 +33,7 @@ Primary users are game operations, growth, monetization, product, and data teams
 3. Feature, mode, difficulty, or gameplay-change effectiveness.
 4. Acquisition-channel, retargeting, support, or compensation effectiveness.
 
-The standard output is an evidence package containing matched users, propensity scores, balance diagnostics, the average treatment effect for treated users (ATT), an approximate confidence interval, limitations, and an operational recommendation.
+The standard output is an evidence package containing matched users, propensity scores, balance diagnostics, limitations, and an operational recommendation. Include the average treatment effect for treated users (ATT) and an approximate confidence interval when supported by the selected workflow's design, quality, and outcome checks.
 
 ## Beginner Entry Point
 
@@ -42,7 +51,7 @@ Use these defaults unless the user supplies justified alternatives:
 - Matching: 1:1 nearest neighbor, without replacement.
 - Caliper: 0.2 standard deviations of the propensity-score logit.
 - Covariates: demographics, activity, progression, historical payment, and prior intervention exposure measured before treatment.
-- Acceptance gate: at least 70% of treated users matched and every post-match absolute standardized mean difference below 0.10.
+- Acceptance gate: at least 70% of treated users matched and every post-match absolute standardized mean difference below 0.10, using the coverage denominator and additional checks defined for the selected workflow.
 
 ## Game Industry Use Cases
 
@@ -70,7 +79,7 @@ Evaluate every request across all six dimensions. Do not skip a dimension becaus
 | 5. Effect and uncertainty | ATT, relative lift, standard error, and confidence interval | Is the effect meaningful and sufficiently precise? |
 | 6. Robustness and actionability | Alternative specifications, residual risks, and targetable segments | Does the conclusion survive reasonable choices and support a safe action? |
 
-## Required Data and Minimum Conditions
+## General Workflow Data and Minimum Conditions
 
 Build one row per eligible user. Read [references/data-contract.md](references/data-contract.md) before extraction.
 
@@ -93,20 +102,21 @@ Recommended production conditions:
 
 For event-based sources such as AE/TE, resolve the real project, treatment event or property, pre-period behavior and profile fields, outcome event or property, user identity, and timezone before extraction. Never invent event or property names.
 
-## Supported Data Environments
+## General Workflow Data Sources
 
 Reuse the environment already supplied or authorized. Do not force migration.
 
 | Environment | Approach |
 |---|---|
-| CSV or TSV | Validate columns and run `scripts/psm.py` directly |
+| CSV | Validate columns and run `scripts/psm.py` directly |
+| TSV | Convert to a user-level UTF-8 CSV, then validate columns and run `scripts/psm.py` |
 | Excel or spreadsheet | Read the selected sheet and convert it to a user-level UTF-8 CSV |
 | Database or warehouse | Use an available read-only query tool to build the user-level table |
 | Notebook or Python | Export a DataFrame that follows the data contract |
-| AE or TE | Read [references/ae-adapter.md](references/ae-adapter.md) only for an AE/TE request |
+| AE or TE | Read [references/ae-adapter.md](references/ae-adapter.md) to prepare a user-level CSV from an authorized saved analysis asset or export |
 | Other analytics platforms | Use the platform export, API, or SQL capability to prepare the same contract |
 
-AE CLI is an optional adapter, not a requirement for this skill.
+The general workflow can run from an authorized user-level CSV without AE access.
 
 ## Boundary Statement
 
@@ -122,7 +132,7 @@ Do not use this skill when:
 
 PSM adjusts only for observed differences. Never describe a PSM estimate as proof of causality.
 
-## Mandatory Execution Sequence
+## General Workflow Execution Sequence
 
 Complete the steps in order. Each step must produce its stated output before continuing.
 
@@ -231,7 +241,7 @@ Omit `--outcome-col` for matching-only analysis. Use `--with-replacement` only w
 
 **Output**
 
-- A comparison table of match rate, maximum post-match SMD, ATT, and confidence interval for each specification.
+- A comparison table of match rate, maximum post-match SMD, and the quality decision for each specification. Include ATT for specifications that pass the P0/P1 quality gates and have an outcome. For those specifications, add an approximate confidence interval if available for matching without replacement. When withholding an estimate, show the diagnostics and explain why.
 
 **Stop if**
 
@@ -246,7 +256,7 @@ Report:
 1. Business question, population, and windows.
 2. Original and matched sample counts.
 3. Overlap and balance evidence.
-4. ATT and relative lift when an outcome exists, plus the approximate 95% confidence interval only when controls are not reused. When matching with replacement, state that the bundled interval is unavailable and name the dependence-aware method required to produce one.
+4. Report ATT and relative lift only when the selected run has an outcome and passes the P0/P1 quality gates. For that run, include the approximate 95% confidence interval when available without replacement. When matching with replacement, state that the bundled interval is unavailable and name the dependence-aware method required to produce one. If the outcome is unavailable or the selected run fails the gates, report diagnostics and the reasons for withholding the estimate.
 5. Sensitivity results and residual confounding risks.
 6. A scoped recommendation: expand, narrow, continue testing, or stop.
 
@@ -273,21 +283,21 @@ Report:
 
 - Permissions, schema, destination, or import capability is uncertain.
 
-## Validation Priorities and Thresholds
+## General Workflow Validation Priorities and Thresholds
 
 | Priority | Condition | Required response |
 |---|---|---|
 | P0 | Post-treatment leakage, duplicate user IDs, invalid treatment values, outcome used as a covariate, covariate missingness above the approved gate, a non-convergent propensity model, or no common support | Stop and rebuild the dataset, model, or design |
-| P1 fail | Match rate below 70%, any post-match `|SMD| >= 0.20`, or propensity-score `|SMD| >= 0.20` | Do not use ATT for an operational decision |
-| P1 warning | Any post-match `0.10 <= |SMD| < 0.20` | Show the imbalance prominently and attempt a justified correction |
+| P1 fail | Match rate below 70%, any post-match `abs(SMD) >= 0.20`, or propensity-score `abs(SMD) >= 0.20` | Do not use ATT for an operational decision |
+| P1 warning | Any post-match `0.10 <= abs(SMD) < 0.20` | Show the imbalance prominently and attempt a justified correction |
 | P2 | Wide confidence interval, low power, or sensitivity across reasonable specifications | Limit the recommendation and propose more data or an experiment |
-| Pass | Match rate at least 70% and every post-match `|SMD| < 0.10` | Report the estimate with scope and residual-bias caveats |
+| Pass | Match rate at least 70% and every post-match `abs(SMD) < 0.10` | Report the estimate with scope and residual-bias caveats |
 
-## Degradation and Recovery Strategy
+## General Workflow Degradation and Recovery
 
 | Problem | Safe degradation or recovery |
 |---|---|
-| AE/TE access is unavailable | Export a user-level CSV and run the platform-independent path |
+| AE/TE access is unavailable | Use an authorized user-level CSV that satisfies the data contract, or ask for one and report the access blocker |
 | Categorical covariates exist | One-hot encode before invoking the numeric-only script |
 | Outcome is unavailable | Produce matched users and balance diagnostics only; do not report ATT |
 | Control pool is small | Restrict common support first, then consider matching with replacement, disclose reused controls, and suppress the bundled naive confidence interval |
@@ -298,17 +308,18 @@ Report:
 | A key confounder is unavailable | State that residual bias is likely and do not make a causal operational claim |
 | One specification alone looks favorable | Run and disclose predeclared sensitivity checks; never cherry-pick |
 
-## Output Interpretation
+## General Workflow Output Interpretation
 
 - `matched_pairs.csv` is the auditable mapping between each treated user and selected control users. Smaller distance means closer estimated treatment propensity.
 - `scored_users.csv` supports overlap inspection and downstream segmentation. A propensity score is not a churn or payment probability; it is the estimated probability of receiving treatment given observed covariates.
 - `report.json` is the decision gate. Interpret ATT only after overlap and balance pass.
-- For binary outcomes, ATT is a percentage-point difference. For continuous outcomes, ATT is expressed in the outcome's original units.
+- The general CSV matcher reports the match rate among treated users with complete input rows. The AE project workflow reports its primary match rate among all eligible treated users, including baseline exclusions. Label the workflow and denominator when reporting coverage.
+- For binary 0/1 outcomes, multiply the raw ATT and both endpoints of any reported confidence interval by 100 and express them in percentage points. For continuous outcomes, use the outcome's original units.
 - Relative lift is contextual and can be unstable when the matched-control mean is near zero; always show the absolute ATT.
 - `model.converged` must be true before interpreting scores or matches. The script stops rather than emitting artifacts from a non-convergent model.
 - With replacement, `standard_error_approx` and `ci95_approx` are `null` because reused controls induce dependence. Do not reconstruct a naive interval from the matched rows.
 
-## Automatic Correction Rules
+## General Workflow Correction Rules
 
 Corrections must improve design quality, not the apparent effect:
 
@@ -333,7 +344,7 @@ Treated users may differ greatly from available controls, the caliper may be str
 
 ### Can this skill run without AE/TE?
 
-Yes. It works with any source that can produce the documented user-level CSV.
+Yes. The general workflow works with any authorized source that can produce the documented user-level CSV. Direct AE evaluation requires a verified AE project and a complete export.
 
 ### Can it run without an outcome?
 
@@ -345,10 +356,11 @@ No. It supports a conditional comparison under observed-covariate assumptions. S
 
 ### What should I do if quality gates fail?
 
-Do not publish the effect. Follow the degradation order, retain the failure evidence, and redesign the data or evaluation.
+Retain the failure evidence, withhold the effect, and follow the recovery steps for the chosen workflow. For the AE project workflow, report ATT only when the study design is defensible, `quality.status=PASS`, and `effect_status=ESTIMATED`.
 
 ## References
 
+- [AE project workflow](references/ae-project/workflow.md)
 - [Data contract](references/data-contract.md)
 - [Methodology and limitations](references/methodology.md)
 - [AE/TE adapter](references/ae-adapter.md)

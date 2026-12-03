@@ -1,0 +1,32 @@
+id: ae-tag-incremental-update
+name: ae-tag-incremental-update
+kind: scenario
+display_name: AE Tag Incremental Update
+description: Convert AE tags that rescan event history into daily incremental SQL tags for first/last occurrence, cumulative count or amount, and extrema.
+category: performance
+tags:
+  - incremental-sql-tag
+  - tag-optimization
+  - ae-cli
+  - sql-tag
+  - history-scan-reduction
+  - daily-refresh
+  - first-last-occurrence
+  - cumulative-amount
+  - extrema
+cluster_versions:
+  - "6.0"
+  - "6.1"
+languages:
+  - zh
+  - en
+  - ja
+  - ko
+source:
+  type: skill-hub
+  skill_hub_id: 345
+  version_seq: 2
+owners: []
+status: approved
+translation_status: approved
+updated_at: "2026-11-30T06:21:05.076Z"

@@ -9,6 +9,7 @@
       "source": "./",
       "skills": [
         "./skills/analysis-guides/ab-test-analysis",
+        "./skills/analysis-guides/ae-chart-chooser",
         "./skills/analysis-guides/ae-kb-bootstrap",
         "./skills/analysis-guides/ae-tag-history-version",
         "./skills/analysis-guides/ae-user-metric-quantile",
@@ -39,6 +40,7 @@
       "source": "./",
       "skills": [
         "./skills/data-troubleshooting/ae-data-delay-troubleshooter",
+        "./skills/data-troubleshooting/ae-physical-property-governance",
         "./skills/data-troubleshooting/ae-same-report-debug",
         "./skills/data-troubleshooting/dashboard-no-data-troubleshooting",
         "./skills/data-troubleshooting/data-inconsistency-debug",
@@ -100,11 +102,27 @@
       ]
     },
     {
+      "name": "monetization-商业化与付费",
+      "description": "商业化与付费 / monetization",
+      "source": "./",
+      "skills": [
+        "./skills/monetization/ae-subscription-app-analytics",
+        "./skills/monetization/first-purchase-analysis",
+        "./skills/monetization/gift-pack-penetration-analysis",
+        "./skills/monetization/ltv-analysis",
+        "./skills/monetization/payment-attribution-analysis",
+        "./skills/monetization/payment-funnel-analysis",
+        "./skills/monetization/pricing-evaluation",
+        "./skills/monetization/repeat-purchase-analysis"
+      ]
+    },
+    {
       "name": "performance-业务表现与性能",
       "description": "业务表现与性能 / performance",
       "source": "./",
       "skills": [
         "./skills/performance/ae-tag-dataops-optimization",
+        "./skills/performance/ae-tag-incremental-update",
         "./skills/performance/device-performance-analysis",
         "./skills/performance/sql-performance-optimizer"
       ]
@@ -121,20 +139,6 @@
         "./skills/retention/new-user-analysis",
         "./skills/retention/retention-metric-to-event-report",
         "./skills/retention/retention-verification"
-      ]
-    },
-    {
-      "name": "monetization-商业化与付费",
-      "description": "商业化与付费 / monetization",
-      "source": "./",
-      "skills": [
-        "./skills/monetization/first-purchase-analysis",
-        "./skills/monetization/gift-pack-penetration-analysis",
-        "./skills/monetization/ltv-analysis",
-        "./skills/monetization/payment-attribution-analysis",
-        "./skills/monetization/payment-funnel-analysis",
-        "./skills/monetization/pricing-evaluation",
-        "./skills/monetization/repeat-purchase-analysis"
       ]
     },
     {

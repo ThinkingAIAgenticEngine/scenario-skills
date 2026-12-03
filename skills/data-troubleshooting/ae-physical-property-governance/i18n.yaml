@@ -1,0 +1,12 @@
+zh:
+  name: 物理属性治理
+  description: 巡检物理事件属性的上报情况，可选标记实时不可用的用户属性。
+en:
+  name: Physical Property Governance
+  description: Audit physical event-property reporting and optionally flag unavailable user properties.
+ja:
+  name: 物理プロパティガバナンス
+  description: 物理イベントプロパティの送信状況を監査し、必要に応じてリアルタイムで利用できないユーザープロパティを特定します。
+ko:
+  name: 물리 속성 거버넌스
+  description: 물리 이벤트 속성의 수집 상태를 점검하고, 필요하면 실시간으로 사용할 수 없는 사용자 속성을 표시합니다.

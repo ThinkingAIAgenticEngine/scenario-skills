@@ -1,0 +1,12 @@
+zh:
+  name: 订阅应用分析
+  description: 分析订阅应用的健康状况、转化漏斗、续订与流失、收入与单元经济，并诊断订阅数据异常。
+en:
+  name: Subscription App Analytics
+  description: Analyze subscription app health, conversion, renewal and churn, revenue and unit economics, and diagnose subscription data discrepancies.
+ja:
+  name: サブスクリプションアプリ分析
+  description: サブスクリプションアプリの健全性、コンバージョン、更新・解約、収益・ユニットエコノミクスを分析し、サブスクリプションデータの不整合を診断します。
+ko:
+  name: 구독 앱 분석
+  description: 구독 앱의 상태, 전환, 갱신·이탈, 수익·유닛 이코노믹스를 분석하고 구독 데이터 불일치를 진단합니다.
