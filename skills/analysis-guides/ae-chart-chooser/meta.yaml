@@ -1,0 +1,28 @@
+id: ae-chart-chooser
+name: ae-chart-chooser
+kind: scenario
+display_name: Chart Chooser
+description: Pick the right ThinkingEngine analysis model and chart type for a report or dashboard.
+category: analysis-guides
+tags:
+  - chart-type
+  - data-visualization
+  - thinkingengine
+  - graphShape
+  - report-dashboard
+cluster_versions:
+  - "6.0"
+  - "6.1"
+languages:
+  - zh
+  - en
+  - ja
+  - ko
+source:
+  type: skill-hub
+  skill_hub_id: 327
+  version_seq: 2
+owners: []
+status: approved
+translation_status: approved
+updated_at: "2026-11-27T10:23:35.682Z"

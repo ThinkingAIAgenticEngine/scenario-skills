@@ -1,0 +1,36 @@
+id: ae-subscription-app-analytics
+name: ae-subscription-app-analytics
+kind: scenario
+display_name: Subscription App Analytics
+description: Analyze subscription app health, conversion, renewal and churn, revenue and unit economics, and diagnose subscription data discrepancies.
+category: monetization
+tags:
+  - subscription
+  - iap
+  - subscription-analytics
+  - trial-conversion
+  - renewal
+  - churn
+  - ltv
+  - arpu
+  - arppu
+  - cac
+  - roi
+  - channel-quality
+  - subscription-diagnosis
+cluster_versions:
+  - "6.0"
+  - "6.1"
+languages:
+  - zh
+  - en
+  - ja
+  - ko
+source:
+  type: skill-hub
+  skill_hub_id: 341
+  version_seq: 3
+owners: []
+status: approved
+translation_status: approved
+updated_at: "2026-11-27T06:35:20.732Z"

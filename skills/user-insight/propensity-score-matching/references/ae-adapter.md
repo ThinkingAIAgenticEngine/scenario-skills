@@ -1,6 +1,6 @@
 # Optional AE/TE Adapter
 
-Read this file only when the user explicitly requests AE/TE data access or write-back. The matching algorithm and evidence contract remain platform-independent.
+Use this adapter to prepare AE/TE data for the general workflow. For a direct evaluation from a verified AE project, use the [AE project workflow](ae-project/workflow.md). The optional write-back checks below apply to AE/TE asset changes in either workflow.
 
 ## Safety and Routing
 
@@ -11,7 +11,7 @@ Read this file only when the user explicitly requests AE/TE data access or write
 5. Prefer existing saved reports or analysis assets when they reproduce the required user-level fields. Use ad-hoc analysis only when needed.
 6. Keep all discovery and extraction read-only.
 
-If authentication is unavailable, stop AE/TE access and offer the platform-independent CSV route. Never request, print, or store an authentication token.
+If authentication is unavailable, stop AE/TE access. The general workflow can continue with an authorized user-level CSV that meets the data contract. Never request, print, or store an authentication token.
 
 ## Extraction Contract
 

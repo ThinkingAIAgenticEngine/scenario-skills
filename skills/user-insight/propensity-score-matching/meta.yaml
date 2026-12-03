@@ -24,7 +24,11 @@ source:
   type: skill-hub
   skill_hub_id: 275
   version_seq: 1
+  merged_sources:
+    - type: skill-hub
+      skill_hub_id: 346
+      version_seq: 1
 owners: []
 status: approved
 translation_status: approved
-updated_at: "2026-08-19T10:35:49.929Z"
+updated_at: "2026-12-01T09:24:19.028Z"

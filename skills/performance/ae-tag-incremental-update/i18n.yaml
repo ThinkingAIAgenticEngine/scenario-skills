@@ -1,0 +1,12 @@
+zh:
+  name: AE 标签增量更新
+  description: 将重复扫描事件历史的 AE 标签改造为每日增量计算的 SQL 标签，适用于首次/末次发生、累计次数或金额及极值类标签。
+en:
+  name: AE Tag Incremental Update
+  description: Convert AE tags that rescan event history into daily incremental SQL tags for first/last occurrence, cumulative count or amount, and extrema.
+ja:
+  name: AEタグ増分更新
+  description: イベント履歴を繰り返しスキャンするAEタグを、初回・最終発生、累計回数・金額、極値を日次で増分計算するSQLタグに変換します。
+ko:
+  name: AE 태그 증분 업데이트
+  description: 이벤트 이력을 반복 스캔하는 AE 태그를 일별 증분 SQL 태그로 전환해 최초·마지막 발생, 누적 횟수·금액과 극값을 계산합니다.

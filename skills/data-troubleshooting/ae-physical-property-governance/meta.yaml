@@ -1,0 +1,29 @@
+id: ae-physical-property-governance
+name: ae-physical-property-governance
+kind: scenario
+display_name: Physical Property Governance
+description: Audit physical event-property reporting and optionally flag unavailable user properties.
+category: data-troubleshooting
+tags:
+  - property-governance
+  - zombie-property
+  - stopped-reporting
+  - tracking-definition
+  - event-property
+  - user-property
+cluster_versions:
+  - "6.0"
+  - "6.1"
+languages:
+  - zh
+  - en
+  - ja
+  - ko
+source:
+  type: skill-hub
+  skill_hub_id: 302
+  version_seq: 2
+owners: []
+status: approved
+translation_status: approved
+updated_at: "2026-11-30T08:36:39.566Z"
