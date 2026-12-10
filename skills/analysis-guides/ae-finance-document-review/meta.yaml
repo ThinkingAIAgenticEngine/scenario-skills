@@ -1,0 +1,30 @@
+id: ae-finance-document-review
+name: ae-finance-document-review
+kind: scenario
+display_name: Financial Document Review
+description: Extract invoice fields and produce traceable reviews for amounts, duplicate candidates, financial statements, and period-close checks.
+category: analysis-guides
+tags:
+  - invoice-extraction
+  - invoice-review
+  - amount-reconciliation
+  - duplicate-detection
+  - financial-statements
+  - period-close
+  - accounts-payable
+cluster_versions:
+  - "6.0"
+  - "6.1"
+languages:
+  - zh
+  - en
+  - ja
+  - ko
+source:
+  type: skill-hub
+  skill_hub_id: 335
+  version_seq: 1
+owners: []
+status: approved
+translation_status: approved
+updated_at: "2026-12-04T09:07:23.755Z"

@@ -1,0 +1,12 @@
+{
+  "item_id": "EXAMPLE-ITEM-A",
+  "currency": "UNIT-A",
+  "precision": 2,
+  "rounding": "ROUND_HALF_UP",
+  "tolerance": "0.00",
+  "lines": [{"quantity": "4", "unit_price": "12.50", "amount": "50.00", "basis": "net"}],
+  "subtotal": "50.00",
+  "adjustments": [],
+  "tax": "0.00",
+  "total": "50.00"
+}
