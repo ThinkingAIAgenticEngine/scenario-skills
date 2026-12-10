@@ -236,6 +236,46 @@
     "path": "./skills/automation/ae-feishu-data-permission-sync"
   },
   {
+    "id": "ae-finance-document-review",
+    "name": "ae-finance-document-review",
+    "display_name": "Financial Document Review",
+    "description": "Extract invoice fields and produce traceable reviews for amounts, duplicate candidates, financial statements, and period-close checks.",
+    "category": "analysis-guides",
+    "category_display_name": "分析方法",
+    "tags": [
+      "invoice-extraction",
+      "invoice-review",
+      "amount-reconciliation",
+      "duplicate-detection",
+      "financial-statements",
+      "period-close",
+      "accounts-payable"
+    ],
+    "cluster_versions": [
+      "6.0",
+      "6.1"
+    ],
+    "i18n": {
+      "zh": {
+        "name": "财务文档复核",
+        "description": "提取发票字段，并就金额、疑似重复、财务报表及期末关账检查提供可追溯的复核建议。"
+      },
+      "en": {
+        "name": "Financial Document Review",
+        "description": "Extract invoice fields and produce traceable reviews for amounts, duplicate candidates, financial statements, and period-close checks."
+      },
+      "ja": {
+        "name": "財務文書レビュー",
+        "description": "請求書の項目を抽出し、金額、重複候補、財務諸表、期末クローズ確認について追跡可能なレビュー結果を作成します。"
+      },
+      "ko": {
+        "name": "재무 문서 검토",
+        "description": "인보이스 필드를 추출하고 금액, 중복 후보, 재무제표, 기말 마감 점검에 대해 추적 가능한 검토 결과를 제공합니다."
+      }
+    },
+    "path": "./skills/analysis-guides/ae-finance-document-review"
+  },
+  {
     "id": "ae-first-event-builder",
     "name": "ae-first-event-builder",
     "display_name": "First Event Asset Builder",
