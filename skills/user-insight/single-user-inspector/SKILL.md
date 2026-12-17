@@ -1,11 +1,31 @@
 ---
 name: single-user-inspector
-description: Queries individual user profiles, tracks behavior events, analyzes payment history, monitors game progress, and diagnoses churn reasons, applicable to game operations, planning, and customer service teams. Use when users need to check a specific user/player, view user details, payment records, game progress, or ask why a user churned.
+description: Queries individual user profiles, tracks behavior events, analyzes payment history, monitors game progress, and diagnoses churn reasons, applicable to game operations, planning, and customer service teams. Use when users need to check a specific user/player, look up a named user property now or on a snapshot date, view user details, payment records, game progress, or ask why a user churned.
 ---
 
 # single-user-inspector
 
 **Single User Inspector** - A skill for game behavior data analysis tool to inspect individual users
+
+## Named property lookup
+
+When someone asks for a specific user's property now, on a calendar date, or both, use this path before the profile, progress, or behavior workflows. For example, “What was their rank on August 24?” asks for a property value. A request for rank changes, events, or an explanation of a drop needs the corresponding analysis workflow.
+
+1. Keep the requested project, identifier field and value, property, and time points. Reuse confirmed project metadata. Reuse results already available for the same project, identity, property, and time point in this request. Resolve only missing details for this lookup. If the identifier could refer to different fields, ask which one the caller means before reading user data.
+2. For a current value, use `ae-cli analysis entity-detail run` on the current user entity, filter by the confirmed identifier field, and project the requested property. Keep the returned value, including an explicit null. If only the current value was requested, answer immediately.
+3. For a dated value, go directly to the verified report or table for this project's property and day when its mapping is known. If the caller supplies a report ID, inspect that definition directly. When the source is unknown, look for readable saved property-analysis reports even if the caller supplies no report name or ID. Use `ae-cli analysis report list --project-id <pid> --model-types '["prop_analysis"]'`. A general user-count report can work for any groupable user property. Leave the name filter and `--manageable-only` unset. Inspect candidates on the current page first. Use `--offset <next_offset>` only when another page is needed.
+4. Inspect a candidate with `ae-cli analysis report get`. Use a `prop_analysis` user-count definition whose population includes the user and whose date selects the property snapshot in this project. Run it with `ae-cli analysis report-data run` using the selected `--report-ids`, an exact identifier equality in `--filters`, the requested user property in `--group-by`, and the same requested day in `--start-time` and `--end-time`. Check the effective project-local day, applied overrides and warnings in the result. Read the group label as the value when exactly one group identifies one matched user. A definition alone, a total row, multiple positive groups, or an ignored override cannot supply a unique dated value.
+5. If no report qualifies, look for a daily snapshot with `ae-cli analysis sql-table list --project-id <pid> --usage analysis`. For an existing table mapping or a matching catalog candidate, confirm the identity key, property, project time zone and daily grain from the mapping or `analysis sql-table columns`. Read only the identified user and requested day (local midnight to next local midnight for timestamps), projecting the property and its identifying keys. Resolve multiple rows only by the documented selection rule. Report any remaining ambiguity. If neither source can be verified, explain the gap and return any current result already obtained.
+6. Return one result per requested time point. Distinguish a matched null, no matching row, no verified source, denied access, and a failed query. Say whether the values match at the observed time points. Changes between observations remain unknown. A current row's update timestamp, an event, or a tag does not establish a historical snapshot.
+
+**Stop** as soon as each requested time point has a value or a specific unresolved outcome. Make no further business-data calls to corroborate the answer. The generic discovery, report enrichment, and wider time-range retries below apply to other workflows.
+
+| User asks for | Evidence returned | Answer and stop |
+|---|---|---|
+| Current rank and August 24 rank | Current row: Gold. Verified August 24 daily snapshot: Silver. | Current: Gold. August 24: Silver. |
+| Both ranks | Current row: Gold. August 24 property report: Gold, one user. | The rank was Gold on August 24 and is Gold now. |
+| Both ranks | Current row: Gold, updated August 10. No accessible source mapped for August 24. | Current: Gold. August 24: unavailable because a snapshot source could not be confirmed. |
+| August 24 rank | Two August 24 rows at different grains, no documented daily selection rule. | Explain the two grains and ask which one is intended. |
 
 ## Overview
 
@@ -60,7 +80,7 @@ This skill requires the following ae-cli commands (provided by the ae-analysis p
 ### ae-cli Command Conventions
 
 - All commands require `--project-id` to specify the target project.
-- All commands require `--definition` (JSON) with the AI-facing contract. Do not pass raw QP or event_view.
+- Entity-detail and event-detail runs require `--definition` (JSON) with the AI-facing contract. Do not pass raw QP or event_view.
 - `entity-detail run`: `--definition` must include `entity` ("user"), `cohort` (user_property/tag/cluster filter), and optionally `properties` (user property names to project). User rows always include `#user_id`, `#account_id`, `#distinct_id`.
 - `event-detail run`: `--definition` must include `event` (event name), `time_range`, and optionally `filters` and `properties`. Event and property names must be discovered first.
 - Build entity cohorts and event filters with the identifier field confirmed for the supplied value. Never treat an opaque player ID as `#user_id` by default.
@@ -69,7 +89,7 @@ This skill requires the following ae-cli commands (provided by the ae-analysis p
 
 ### Execution Prerequisites
 
-Before executing any data query, the following contracts must be confirmed through ae-analysis. **Do not proceed with queries if any contract cannot be confirmed.**
+For the general analysis workflows below, the following contracts must be confirmed through ae-analysis. **Do not proceed with queries if any contract cannot be confirmed.**
 
 1. **Project contract**: `--project-id` is available and the project exists in ae-analysis.
 2. **User identifier contract**: Confirm what kind of value the user supplied, then verify the matching project field (e.g. `#user_id`, `#account_id`, `#distinct_id`, or a project user property) via `ae-cli analysis-meta property list --scope user`. If the identifier field is unknown or ambiguous, ask the user to specify it.
@@ -107,7 +127,7 @@ User Input
 
 ### Recognition Rules
 
-Determine query intent based on keyword matching:
+First apply the named property lookup above when it covers the request. For the remaining scenarios, use the following keyword rules:
 
 ```
 IF text contains ["what did", "behavior", "events", "trace", "log", "history", "actions"]
@@ -163,7 +183,7 @@ Return prompt: "❌ Please provide a user ID, e.g., 'Check user 12345'"
 
 ### 2.2 Time Range Parsing
 
-Parse time range based on keywords:
+The named property lookup preserves an explicit calendar day. Current-only lookups have no time range. For the other workflows, parse the time range based on keywords:
 
 | Keyword | Parsed Result |
 |---------|---------------|
