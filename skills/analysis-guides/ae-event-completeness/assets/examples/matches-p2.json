@@ -1,0 +1,258 @@
+{
+  "category": "card-game",
+  "framework_chain": [
+    "card-game",
+    "base-game"
+  ],
+  "scenario_count": 15,
+  "matches": [
+    {
+      "scenario_id": "new_users",
+      "ref": "register",
+      "actual": "register",
+      "level": "exact"
+    },
+    {
+      "scenario_id": "dau",
+      "ref": "login",
+      "actual": "login",
+      "level": "exact"
+    },
+    {
+      "scenario_id": "dau",
+      "ref": "ta_app_start",
+      "actual": "ta_app_start",
+      "level": "unmatched"
+    },
+    {
+      "scenario_id": "retention",
+      "ref": "login",
+      "actual": "login",
+      "level": "exact"
+    },
+    {
+      "scenario_id": "retention",
+      "ref": "ta_app_start",
+      "actual": "ta_app_start",
+      "level": "unmatched"
+    },
+    {
+      "scenario_id": "online_duration",
+      "ref": "logout",
+      "actual": "logout",
+      "level": "exact"
+    },
+    {
+      "scenario_id": "online_duration",
+      "ref": "ta_app_end",
+      "actual": "ta_app_end",
+      "level": "unmatched"
+    },
+    {
+      "scenario_id": "pay_rate",
+      "ref": "payment",
+      "actual": "payment",
+      "level": "exact"
+    },
+    {
+      "scenario_id": "pay_rate",
+      "ref": "login",
+      "actual": "login",
+      "level": "exact"
+    },
+    {
+      "scenario_id": "pay_rate",
+      "ref": "ta_app_start",
+      "actual": "ta_app_start",
+      "level": "unmatched"
+    },
+    {
+      "scenario_id": "pay_funnel",
+      "ref": "order_init",
+      "actual": "order_init",
+      "level": "exact"
+    },
+    {
+      "scenario_id": "pay_funnel",
+      "ref": "payment",
+      "actual": "payment",
+      "level": "exact"
+    },
+    {
+      "scenario_id": "ltv",
+      "ref": "payment",
+      "actual": "payment",
+      "level": "exact"
+    },
+    {
+      "scenario_id": "ltv",
+      "ref": "login",
+      "actual": "login",
+      "level": "exact"
+    },
+    {
+      "scenario_id": "ltv",
+      "ref": "ta_app_start",
+      "actual": "ta_app_start",
+      "level": "unmatched"
+    },
+    {
+      "scenario_id": "channel_quality",
+      "ref": "login",
+      "actual": "login",
+      "level": "exact"
+    },
+    {
+      "scenario_id": "channel_quality",
+      "ref": "ta_app_start",
+      "actual": "ta_app_start",
+      "level": "unmatched"
+    },
+    {
+      "scenario_id": "version_track",
+      "ref": "login",
+      "actual": "login",
+      "level": "exact"
+    },
+    {
+      "scenario_id": "version_track",
+      "ref": "ta_app_start",
+      "actual": "ta_app_start",
+      "level": "unmatched"
+    },
+    {
+      "scenario_id": "newbie_funnel",
+      "ref": "register",
+      "actual": "register",
+      "level": "exact"
+    },
+    {
+      "scenario_id": "newbie_funnel",
+      "ref": "guide_completed",
+      "actual": "guide_completed",
+      "level": "exact"
+    },
+    {
+      "scenario_id": "level_distribution",
+      "ref": "level_up",
+      "actual": "level_up",
+      "level": "exact"
+    },
+    {
+      "scenario_id": "economy_balance",
+      "ref": "resource_change",
+      "actual": "resource_change",
+      "level": "unmatched"
+    },
+    {
+      "scenario_id": "economy_balance",
+      "ref": "item_change",
+      "actual": "get_item",
+      "level": "alias"
+    },
+    {
+      "scenario_id": "vip_analysis",
+      "ref": "vip_levelup",
+      "actual": "vip_levelup",
+      "level": "exact"
+    },
+    {
+      "scenario_id": "gacha_analysis",
+      "ref": "draw_card",
+      "actual": "draw_card",
+      "level": "exact"
+    },
+    {
+      "scenario_id": "hero_develop",
+      "ref": "hero",
+      "actual": "hero_star_up",
+      "level": "alias"
+    }
+  ],
+  "user_property_checks": [
+    {
+      "scenario_id": "new_users",
+      "prop_name": "register_time",
+      "present": true
+    },
+    {
+      "scenario_id": "new_users",
+      "prop_name": "channel",
+      "present": true
+    },
+    {
+      "scenario_id": "dau",
+      "prop_name": "last_login_time",
+      "present": true
+    },
+    {
+      "scenario_id": "retention",
+      "prop_name": "first_login_time",
+      "present": true
+    },
+    {
+      "scenario_id": "pay_rate",
+      "prop_name": "total_pay_amount",
+      "present": true
+    },
+    {
+      "scenario_id": "channel_quality",
+      "prop_name": "channel",
+      "present": true
+    },
+    {
+      "scenario_id": "version_track",
+      "prop_name": "client_version",
+      "present": false
+    },
+    {
+      "scenario_id": "level_distribution",
+      "prop_name": "current_level",
+      "present": true
+    },
+    {
+      "scenario_id": "economy_balance",
+      "prop_name": "gold",
+      "present": false
+    },
+    {
+      "scenario_id": "economy_balance",
+      "prop_name": "diamond",
+      "present": false
+    },
+    {
+      "scenario_id": "vip_analysis",
+      "prop_name": "vip_level",
+      "present": true
+    },
+    {
+      "scenario_id": "vip_analysis",
+      "prop_name": "total_pay_amount",
+      "present": true
+    },
+    {
+      "scenario_id": "hero_develop",
+      "prop_name": "power",
+      "present": false
+    }
+  ],
+  "unmatched_framework_events": [
+    "resource_change",
+    "ta_app_end",
+    "ta_app_start"
+  ],
+  "semantic_candidates": [
+    {
+      "ref": "resource_change",
+      "candidates": [
+        "tower_challenge"
+      ]
+    },
+    {
+      "ref": "ta_app_start",
+      "candidates": [
+        "battle_start"
+      ]
+    }
+  ]
+}

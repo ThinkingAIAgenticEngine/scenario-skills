@@ -1,0 +1,500 @@
+{
+  "project_id": 2,
+  "project_name": "卡牌游戏DEMO",
+  "event_task": {
+    "uuid": "f40992e5-9e53-45d1-9506-55a513d28cdc",
+    "start_time": "2026-10-26 00:00:00",
+    "end_time": "2026-11-02 00:00:00",
+    "threshold": 100,
+    "has_empty_check": false,
+    "check_time": "2026-11-02 16:58:06",
+    "stats": {
+      "total": 46,
+      "success": 1,
+      "abnormal": 30,
+      "unreported": 15
+    }
+  },
+  "user_task": {
+    "uuid": "ad6fe118-6b0a-47ee-9708-a76e61c76009",
+    "start_time": null,
+    "end_time": null,
+    "threshold": 100,
+    "has_empty_check": false,
+    "check_time": "2026-11-02 16:59:31",
+    "stats": {
+      "total": 16,
+      "success": 13,
+      "abnormal": 3
+    }
+  },
+  "need_fix": {
+    "unplanned_events": [
+      {
+        "event_name": "hero_upgrade",
+        "display_name": "英雄升级",
+        "evidence": "最新 10 条 #lib 均为空，#data_source 均为 Restful_API",
+        "action_hint": null
+      }
+    ],
+    "unplanned_props": [
+      {
+        "prop_name": "current_level",
+        "display_name": "当前等级",
+        "scope": "user",
+        "events": [],
+        "action_hint": null,
+        "error_type": "unplanned_prop"
+      }
+    ]
+  },
+  "suggest_fix": {
+    "type_mismatch_props": [
+      {
+        "prop_name": "serverid",
+        "display_name": "区服ID",
+        "scope": "event",
+        "plan_type": "string",
+        "report_type": "number",
+        "null_rate": 0,
+        "events": [
+          {
+            "event_name": "activity_attend",
+            "display_name": "参加活动"
+          },
+          {
+            "event_name": "add_guild",
+            "display_name": "加入公会"
+          },
+          {
+            "event_name": "attend_arena",
+            "display_name": "参与竞技场"
+          },
+          {
+            "event_name": "battle_lost",
+            "display_name": "战斗失败"
+          },
+          {
+            "event_name": "battle_start",
+            "display_name": "开始战斗"
+          },
+          {
+            "event_name": "battle_win",
+            "display_name": "战斗胜利"
+          },
+          {
+            "event_name": "create_guild",
+            "display_name": "创建公会"
+          },
+          {
+            "event_name": "diamond_consume",
+            "display_name": "钻石消耗"
+          },
+          {
+            "event_name": "diamond_get",
+            "display_name": "钻石获取"
+          },
+          {
+            "event_name": "draw_card",
+            "display_name": "抽卡事件"
+          },
+          {
+            "event_name": "get_item",
+            "display_name": "获得道具"
+          },
+          {
+            "event_name": "gold_consume",
+            "display_name": "金币消耗"
+          },
+          {
+            "event_name": "gold_get",
+            "display_name": "金币获取"
+          },
+          {
+            "event_name": "guide_completed",
+            "display_name": "完成新手引导"
+          },
+          {
+            "event_name": "guild_activity",
+            "display_name": "参与公会玩法"
+          },
+          {
+            "event_name": "hero_star_up",
+            "display_name": "英雄升星"
+          },
+          {
+            "event_name": "leave_guild",
+            "display_name": "离开公会"
+          },
+          {
+            "event_name": "level_up",
+            "display_name": "主角升级"
+          },
+          {
+            "event_name": "login",
+            "display_name": "登录"
+          },
+          {
+            "event_name": "logout",
+            "display_name": "登出"
+          },
+          {
+            "event_name": "online",
+            "display_name": "在线数据"
+          },
+          {
+            "event_name": "order_init",
+            "display_name": "发起充值"
+          },
+          {
+            "event_name": "payment",
+            "display_name": "付费事件"
+          },
+          {
+            "event_name": "register",
+            "display_name": "用户/账号注册"
+          },
+          {
+            "event_name": "shop_buy",
+            "display_name": "商城购买"
+          },
+          {
+            "event_name": "tower_challenge",
+            "display_name": "爬塔玩法"
+          },
+          {
+            "event_name": "use_item",
+            "display_name": "使用道具"
+          },
+          {
+            "event_name": "vip_levelup",
+            "display_name": "vip升级"
+          }
+        ],
+        "action_hint": null
+      },
+      {
+        "prop_name": "guild_id",
+        "display_name": "家族id",
+        "scope": "user",
+        "events": [],
+        "action_hint": null,
+        "plan_type": "string",
+        "report_type": "number",
+        "null_rate": 41.41
+      }
+    ]
+  },
+  "optional_fix": {
+    "null_rate_props": [
+      {
+        "prop_name": "card_list",
+        "display_name": "卡牌列表",
+        "scope": "event",
+        "null_rate": 100,
+        "threshold": 100,
+        "events": [
+          {
+            "event_name": "attend_arena",
+            "display_name": "参与竞技场"
+          },
+          {
+            "event_name": "battle_lost",
+            "display_name": "战斗失败"
+          },
+          {
+            "event_name": "battle_start",
+            "display_name": "开始战斗"
+          },
+          {
+            "event_name": "battle_win",
+            "display_name": "战斗胜利"
+          },
+          {
+            "event_name": "tower_challenge",
+            "display_name": "爬塔玩法"
+          }
+        ],
+        "action_hint": "若战斗/爬塔需要卡牌列表则补报；否则清理方案"
+      },
+      {
+        "prop_name": "channel",
+        "display_name": "来源渠道",
+        "scope": "event",
+        "null_rate": 100,
+        "threshold": 100,
+        "events": [
+          {
+            "event_name": "cost",
+            "display_name": "买量支出（元）"
+          }
+        ],
+        "action_hint": "若买量支出需要渠道维度则补报；否则调整方案"
+      },
+      {
+        "prop_name": "currency",
+        "display_name": "",
+        "scope": "event",
+        "null_rate": 100,
+        "threshold": 100,
+        "events": [
+          {
+            "event_name": "order_init",
+            "display_name": "发起充值"
+          },
+          {
+            "event_name": "payment",
+            "display_name": "付费事件"
+          }
+        ],
+        "action_hint": "若充值分析需要币种则补报；否则调整方案"
+      },
+      {
+        "prop_name": "diamond_consume",
+        "display_name": "钻石消耗",
+        "scope": "event",
+        "null_rate": 100,
+        "threshold": 100,
+        "events": [
+          {
+            "event_name": "draw_card",
+            "display_name": "抽卡事件"
+          }
+        ],
+        "action_hint": "若抽卡需要记录钻石消耗则补报；否则调整方案"
+      },
+      {
+        "prop_name": "item_change_reason",
+        "display_name": "",
+        "scope": "event",
+        "null_rate": 100,
+        "threshold": 100,
+        "events": [
+          {
+            "event_name": "get_item",
+            "display_name": "获得道具"
+          },
+          {
+            "event_name": "use_item",
+            "display_name": "使用道具"
+          }
+        ],
+        "action_hint": "若道具变动必须记录原因则补报；否则调整方案"
+      },
+      {
+        "prop_name": "platform",
+        "display_name": "系统平台标识",
+        "scope": "event",
+        "null_rate": 100,
+        "threshold": 100,
+        "events": [
+          {
+            "event_name": "activity_attend",
+            "display_name": "参加活动"
+          },
+          {
+            "event_name": "add_guild",
+            "display_name": "加入公会"
+          },
+          {
+            "event_name": "attend_arena",
+            "display_name": "参与竞技场"
+          },
+          {
+            "event_name": "battle_lost",
+            "display_name": "战斗失败"
+          },
+          {
+            "event_name": "battle_start",
+            "display_name": "开始战斗"
+          },
+          {
+            "event_name": "battle_win",
+            "display_name": "战斗胜利"
+          },
+          {
+            "event_name": "diamond_consume",
+            "display_name": "钻石消耗"
+          },
+          {
+            "event_name": "diamond_get",
+            "display_name": "钻石获取"
+          },
+          {
+            "event_name": "draw_card",
+            "display_name": "抽卡事件"
+          },
+          {
+            "event_name": "gold_consume",
+            "display_name": "金币消耗"
+          },
+          {
+            "event_name": "gold_get",
+            "display_name": "金币获取"
+          },
+          {
+            "event_name": "guild_activity",
+            "display_name": "参与公会玩法"
+          },
+          {
+            "event_name": "hero_star_up",
+            "display_name": "英雄升星"
+          },
+          {
+            "event_name": "hero_upgrade",
+            "display_name": "英雄升级"
+          },
+          {
+            "event_name": "leave_guild",
+            "display_name": "离开公会"
+          },
+          {
+            "event_name": "level_up",
+            "display_name": "主角升级"
+          },
+          {
+            "event_name": "login",
+            "display_name": "登录"
+          },
+          {
+            "event_name": "logout",
+            "display_name": "登出"
+          },
+          {
+            "event_name": "payment",
+            "display_name": "付费事件"
+          },
+          {
+            "event_name": "register",
+            "display_name": "用户/账号注册"
+          },
+          {
+            "event_name": "shop_buy",
+            "display_name": "商城购买"
+          },
+          {
+            "event_name": "tower_challenge",
+            "display_name": "爬塔玩法"
+          },
+          {
+            "event_name": "vip_levelup",
+            "display_name": "vip升级"
+          }
+        ],
+        "action_hint": "若系统平台为必填维度则统一补报；否则调整方案或阈值"
+      },
+      {
+        "prop_name": "reason",
+        "display_name": "操作行为",
+        "scope": "event",
+        "null_rate": 100,
+        "threshold": 100,
+        "events": [
+          {
+            "event_name": "diamond_consume",
+            "display_name": "钻石消耗"
+          },
+          {
+            "event_name": "diamond_get",
+            "display_name": "钻石获取"
+          },
+          {
+            "event_name": "gold_consume",
+            "display_name": "金币消耗"
+          },
+          {
+            "event_name": "gold_get",
+            "display_name": "金币获取"
+          }
+        ],
+        "action_hint": "若货币变动必须记录原因则补报；否则调整方案"
+      }
+    ],
+    "unreported_events": [
+      {
+        "event_name": "DEVICE_FIRST",
+        "display_name": "",
+        "category": "business"
+      },
+      {
+        "event_name": "asdf",
+        "display_name": "",
+        "category": "test"
+      },
+      {
+        "event_name": "dungeon_flow",
+        "display_name": "",
+        "category": "business"
+      },
+      {
+        "event_name": "first_create_did",
+        "display_name": "",
+        "category": "business"
+      },
+      {
+        "event_name": "role_login",
+        "display_name": "角色登录",
+        "category": "business"
+      },
+      {
+        "event_name": "ta_app_end",
+        "display_name": "app关闭",
+        "category": "business"
+      },
+      {
+        "event_name": "ta_app_start",
+        "display_name": "app启动",
+        "category": "business"
+      },
+      {
+        "event_name": "ta_mg_hide",
+        "display_name": "",
+        "category": "business"
+      },
+      {
+        "event_name": "ta_mg_show",
+        "display_name": "",
+        "category": "business"
+      },
+      {
+        "event_name": "te_experiment_exposure",
+        "display_name": "",
+        "category": "business"
+      },
+      {
+        "event_name": "test1111",
+        "display_name": "",
+        "category": "test"
+      },
+      {
+        "event_name": "test2222",
+        "display_name": "",
+        "category": "test"
+      },
+      {
+        "event_name": "test3333",
+        "display_name": "",
+        "category": "test"
+      },
+      {
+        "event_name": "test_event",
+        "display_name": "a",
+        "category": "test"
+      },
+      {
+        "event_name": "ttttt",
+        "display_name": "",
+        "category": "test"
+      }
+    ],
+    "unreported_props": [
+      {
+        "prop_name": "jhgj",
+        "display_name": "",
+        "scope": "user",
+        "events": [],
+        "action_hint": "业务需要则检查并补齐用户属性上报；不需要则从方案删除或确认忽略"
+      }
+    ]
+  }
+}

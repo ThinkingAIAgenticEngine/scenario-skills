@@ -1,0 +1,215 @@
+{
+  "project_id": "demo-project",
+  "start_date": "2026-10-01",
+  "end_date": "2026-10-27",
+  "event_table": "hive.ta.v_event_1",
+  "user_table": "hive.ta.v_user_1",
+  "server_lib_values": [
+    "Java",
+    "Python",
+    "Restful"
+  ],
+  "event_name_column": "$part_event",
+  "event_time_column": "#event_time",
+  "device_id_column": "#device_id",
+  "split_rows": [
+    {
+      "account_id": "a1",
+      "distinct_id": "d1",
+      "acc_side_user_id": 101,
+      "dis_side_user_id": 201,
+      "acc_side_reg_time": "2026-10-03 10:00:00.000"
+    },
+    {
+      "account_id": "a2",
+      "distinct_id": "d2",
+      "acc_side_user_id": 102,
+      "dis_side_user_id": 202,
+      "acc_side_reg_time": "2026-10-04 10:00:00.000"
+    },
+    {
+      "account_id": "a3",
+      "distinct_id": "d3",
+      "acc_side_user_id": 103,
+      "dis_side_user_id": 203,
+      "acc_side_reg_time": "2026-10-05 10:00:00.000"
+    },
+    {
+      "account_id": "a4",
+      "distinct_id": "d4",
+      "acc_side_user_id": 104,
+      "dis_side_user_id": 204,
+      "acc_side_reg_time": "2026-10-06 10:00:00.000"
+    },
+    {
+      "account_id": "a5",
+      "distinct_id": "d5",
+      "acc_side_user_id": 105,
+      "dis_side_user_id": 205,
+      "acc_side_reg_time": "2026-10-07 10:00:00.000"
+    },
+    {
+      "account_id": "a6",
+      "distinct_id": "d6",
+      "acc_side_user_id": 106,
+      "dis_side_user_id": 206,
+      "acc_side_reg_time": "2026-10-08 10:00:00.000"
+    }
+  ],
+  "cause_checks": [
+    {
+      "account_id": "a1",
+      "events": [
+        {
+          "event_name": "login_success",
+          "event_time": "2026-10-03 10:00:00.000",
+          "lib": "Java",
+          "device_id": "device-1",
+          "distinct_id": null,
+          "account_id": "a1",
+          "user_id": 101,
+          "data_source": "Server"
+        }
+      ]
+    },
+    {
+      "account_id": "a2",
+      "events": [],
+      "property_evidence": {
+        "account_id": "a2",
+        "user_id": 102,
+        "write_time": "2026-10-04 10:00:00.000",
+        "distinct_id": null,
+        "source": "synthetic-property-record-2"
+      }
+    },
+    {
+      "account_id": "a3",
+      "events": [
+        {
+          "event_name": "create_role",
+          "event_time": "2026-10-05 10:00:00.000",
+          "lib": "Python",
+          "device_id": "device-3",
+          "distinct_id": "",
+          "account_id": "a3",
+          "user_id": 103,
+          "data_source": "Server"
+        }
+      ]
+    },
+    {
+      "account_id": "a4",
+      "events": []
+    },
+    {
+      "account_id": "a5",
+      "events": [
+        {
+          "event_name": "server_recharge",
+          "event_time": "2026-10-07 10:00:00.000",
+          "lib": null,
+          "device_id": "device-5",
+          "distinct_id": null,
+          "account_id": "a5",
+          "user_id": 105,
+          "data_source": "Restful_API"
+        }
+      ]
+    },
+    {
+      "account_id": "a6",
+      "events": [
+        {
+          "event_name": "login_success",
+          "event_time": "2026-10-08 10:00:00.000",
+          "lib": "Java",
+          "device_id": "device-6",
+          "distinct_id": "d6",
+          "account_id": "a6",
+          "user_id": 106,
+          "data_source": "Server"
+        }
+      ]
+    }
+  ],
+  "server_missing_rows": [
+    {
+      "event_name": "login_success",
+      "lib": "Java",
+      "device_id": "device-1",
+      "missing_event_count": 8,
+      "affected_account_count": 3,
+      "example_account_id": "a1",
+      "first_missing_time": "2026-10-03 10:00:00.000",
+      "last_missing_time": "2026-10-03 12:00:00.000",
+      "data_source": "Server"
+    },
+    {
+      "event_name": "create_role",
+      "lib": "Python",
+      "device_id": "device-3",
+      "missing_event_count": 2,
+      "affected_account_count": 1,
+      "example_account_id": "a3",
+      "first_missing_time": "2026-10-05 10:00:00.000",
+      "last_missing_time": "2026-10-05 10:05:00.000",
+      "data_source": "Server"
+    },
+    {
+      "event_name": "server_recharge",
+      "lib": null,
+      "data_source": "Restful_API",
+      "device_id": "device-5",
+      "missing_event_count": 1,
+      "affected_account_count": 1,
+      "example_account_id": "a5",
+      "first_missing_time": "2026-10-07 10:00:00.000",
+      "last_missing_time": "2026-10-07 10:00:00.000"
+    }
+  ],
+  "pair_timing": [
+    {
+      "account_id": "a1",
+      "distinct_id": "d1",
+      "did_solo_first_time": "2026-10-03 09:00:00.000",
+      "aid_solo_first_time": "2026-10-03 10:00:00.000",
+      "co_occur_first_time": "2026-10-03 12:00:00.000"
+    },
+    {
+      "account_id": "a2",
+      "distinct_id": "d2",
+      "did_solo_first_time": "2026-10-04 09:00:00.000",
+      "aid_solo_first_time": null,
+      "co_occur_first_time": "2026-10-04 12:00:00.000"
+    },
+    {
+      "account_id": "a3",
+      "distinct_id": "d3",
+      "did_solo_first_time": "2026-10-05 09:00:00.000",
+      "aid_solo_first_time": "2026-10-05 10:00:00.000",
+      "co_occur_first_time": "2026-10-05 12:00:00.000"
+    },
+    {
+      "account_id": "a4",
+      "distinct_id": "d4",
+      "did_solo_first_time": "2026-10-06 09:00:00.000",
+      "aid_solo_first_time": null,
+      "co_occur_first_time": "2026-10-06 12:00:00.000"
+    },
+    {
+      "account_id": "a5",
+      "distinct_id": "d5",
+      "did_solo_first_time": "2026-10-07 11:00:00.000",
+      "aid_solo_first_time": "2026-10-07 10:00:00.000",
+      "co_occur_first_time": "2026-10-07 12:00:00.000"
+    },
+    {
+      "account_id": "a6",
+      "distinct_id": "d6",
+      "did_solo_first_time": "2026-10-08 09:00:00.000",
+      "aid_solo_first_time": null,
+      "co_occur_first_time": "2026-10-08 10:00:00.000"
+    }
+  ]
+}

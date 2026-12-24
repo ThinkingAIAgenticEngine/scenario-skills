@@ -1,0 +1,118 @@
+{
+  "framework_id": "sim-management",
+  "version": "1.0.0",
+  "category_name": "Simulation/management game",
+  "extends": "base-game",
+  "source": "Distilled from simulation-management customer plans (fields are heuristic reference; adaptation allowed)",
+  "tiers": {
+    "category_events": [
+      {
+        "event_name": "shop_manage",
+        "display_name": "商铺经营",
+        "purpose": "经营产出与委任分析",
+        "aliases": [
+          "guest_appoint",
+          "buy_room"
+        ]
+      },
+      {
+        "event_name": "building_upgrade",
+        "display_name": "建筑扩建",
+        "purpose": "城建进度与卡点",
+        "aliases": [
+          "house_extend",
+          "academy_extend"
+        ]
+      },
+      {
+        "event_name": "staff_develop",
+        "display_name": "门客/员工养成",
+        "purpose": "养成深度分析",
+        "aliases": [
+          "guest_levelup",
+          "guest_starup",
+          "guest_skill_up",
+          "get_guest"
+        ]
+      },
+      {
+        "event_name": "trade_battle",
+        "display_name": "商战/谈判",
+        "purpose": "商战玩法参与与胜负",
+        "aliases": [
+          "battle"
+        ]
+      },
+      {
+        "event_name": "level_challenge",
+        "display_name": "关卡挑战",
+        "purpose": "关卡通过率与卡点",
+        "aliases": [
+          "dungeon_completed",
+          "dungeon_fail"
+        ]
+      },
+      {
+        "event_name": "guild_operate",
+        "display_name": "商会玩法",
+        "purpose": "商会社交渗透",
+        "expected_frequency": "few",
+        "aliases": [
+          "create_guild",
+          "join_guild",
+          "break_guild"
+        ]
+      },
+      {
+        "event_name": "pet_develop",
+        "display_name": "宠物/珍兽养成",
+        "purpose": "副养成线分析",
+        "aliases": [
+          "get_pet",
+          "back_pet"
+        ]
+      },
+      {
+        "event_name": "side_gameplay",
+        "display_name": "副玩法（钓鱼/子嗣等）",
+        "purpose": "副玩法参与度",
+        "aliases": [
+          "fish_pond",
+          "get_grandson",
+          "examination"
+        ]
+      }
+    ],
+    "advanced_events": [
+      {
+        "event_name": "intimate_develop",
+        "display_name": "知己/伙伴养成",
+        "purpose": "情感线养成分析",
+        "aliases": [
+          "intimate_trip",
+          "intimate_skill_up"
+        ]
+      },
+      {
+        "event_name": "trade_reward",
+        "display_name": "商贸奖励",
+        "purpose": "商贸路线收益",
+        "aliases": [
+          "get_road_reward"
+        ]
+      }
+    ],
+    "funnels": [
+      {
+        "funnel_id": "manage_funnel",
+        "name": "经营漏斗",
+        "steps": [
+          "register",
+          "shop_manage",
+          "building_upgrade"
+        ],
+        "note": "逐级递减为正常"
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+id: ae-data-acceptance
+name: ae-data-acceptance
+kind: scenario
+display_name: Tracking Plan Validation
+description: Check for unplanned data, type mismatches, high null rates and missing reports against the uploaded tracking plan. Prioritize fixes.
+category: data-troubleshooting
+tags:
+  - data-acceptance
+  - tracking-check
+  - acceptance-report
+  - anomaly-classification
+  - 埋点验收
+  - 数据验收
+cluster_versions:
+  - "6.0"
+  - "6.1"
+languages:
+  - zh
+  - en
+  - ja
+  - ko
+source:
+  type: skill-hub
+  skill_hub_id: 348
+  version_seq: 1
+owners: []
+status: approved
+translation_status: approved
+updated_at: "2026-12-23T08:50:55.417Z"

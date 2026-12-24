@@ -1,0 +1,99 @@
+{
+  "framework_id": "slg-game",
+  "version": "1.0.1",
+  "category_name": "SLG",
+  "extends": "base-game",
+  "source": "Distilled from multiple SLG customer tracking plans",
+  "tiers": {
+    "category_events": [
+      {
+        "event_name": "resource_exploitation",
+        "display_name": "资源采集",
+        "purpose": "资源产出分析",
+        "expected_source": "server",
+        "expected_frequency": "many"
+      },
+      {
+        "event_name": "join_guild",
+        "display_name": "加入联盟",
+        "purpose": "社交转化",
+        "expected_source": "server",
+        "expected_frequency": "few",
+        "aliases": [
+          "add_guild"
+        ],
+        "note": "可退盟再进，非严格一次"
+      },
+      {
+        "event_name": "leave_guild",
+        "display_name": "离开联盟",
+        "purpose": "联盟流失分析",
+        "expected_source": "server",
+        "expected_frequency": "few"
+      },
+      {
+        "event_name": "hero_recruit",
+        "display_name": "英雄招募",
+        "purpose": "招募转化与卡池分析",
+        "expected_source": "server",
+        "expected_frequency": "many"
+      },
+      {
+        "event_name": "troops_training",
+        "display_name": "战士训练",
+        "purpose": "兵力生产分析",
+        "expected_source": "server",
+        "expected_frequency": "many"
+      },
+      {
+        "event_name": "expedition",
+        "display_name": "出征",
+        "purpose": "PVP/PVE 参与与胜负",
+        "expected_source": "server",
+        "expected_frequency": "many"
+      },
+      {
+        "event_name": "research",
+        "display_name": "科研中心",
+        "purpose": "科技线进度分析",
+        "expected_source": "server",
+        "expected_frequency": "many"
+      }
+    ],
+    "advanced_events": [
+      {
+        "event_name": "hospital",
+        "display_name": "医院",
+        "purpose": "战损恢复分析",
+        "expected_source": "server",
+        "expected_frequency": "few"
+      },
+      {
+        "event_name": "bank",
+        "display_name": "银行",
+        "purpose": "存储玩法参与",
+        "expected_source": "server",
+        "expected_frequency": "few"
+      },
+      {
+        "event_name": "rank_list",
+        "display_name": "排行榜",
+        "purpose": "竞争生态分析",
+        "expected_source": "server",
+        "expected_frequency": "daily"
+      }
+    ],
+    "funnels": [
+      {
+        "funnel_id": "guild_funnel",
+        "name": "联盟漏斗",
+        "steps": [
+          "register",
+          "join_guild",
+          "expedition"
+        ],
+        "note": "逐级递减为正常"
+      }
+    ]
+  }
+}

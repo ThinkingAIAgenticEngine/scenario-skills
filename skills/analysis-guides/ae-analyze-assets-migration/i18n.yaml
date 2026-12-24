@@ -1,0 +1,12 @@
+zh:
+  name: DataOps 资产迁移
+  description: 按 DataOps 建议迁移报表、分群和标签，校验映射并对比新旧资产。
+en:
+  name: DataOps Asset Migration
+  description: Migrate reports, clusters and tags per DataOps guidance, verify mappings and compare both versions.
+ja:
+  name: DataOpsアセット移行
+  description: DataOpsの推奨に沿ってレポート、クラスター、タグを移行し、マッピングを検証して移行前後を比較します。
+ko:
+  name: DataOps 자산 마이그레이션
+  description: DataOps 권장안에 따라 보고서·클러스터·태그를 이관하고 매핑을 검증한 뒤 이관 전후를 비교합니다.

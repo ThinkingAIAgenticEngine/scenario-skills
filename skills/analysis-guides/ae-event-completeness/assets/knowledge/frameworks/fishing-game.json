@@ -1,0 +1,89 @@
+{
+  "framework_id": "fishing-game",
+  "version": "1.0.0",
+  "category_name": "Fishing game",
+  "extends": "base-game",
+  "source": "Distilled from fishing-game customer plans (fields are heuristic reference; adaptation allowed)",
+  "tiers": {
+    "category_events": [
+      {
+        "event_name": "catch_fish",
+        "display_name": "捕鱼",
+        "purpose": "核心玩法：开火/捕获、鱼种分布",
+        "expected_frequency": "many"
+      },
+      {
+        "event_name": "turret_upgrade",
+        "display_name": "炮台升级",
+        "purpose": "炮台养成与倍率分析"
+      },
+      {
+        "event_name": "boss_fish",
+        "display_name": "BOSS 鱼",
+        "purpose": "高价值鱼种参与",
+        "expected_frequency": "few"
+      },
+      {
+        "event_name": "mini_game",
+        "display_name": "附加玩法（扑克/财神等）",
+        "purpose": "副玩法参与",
+        "expected_frequency": "few",
+        "aliases": [
+          "poker",
+          "Mammon"
+        ]
+      },
+      {
+        "event_name": "draw_lottery",
+        "display_name": "抽奖",
+        "purpose": "抽奖转化",
+        "expected_frequency": "few",
+        "aliases": [
+          "lottery"
+        ]
+      }
+    ],
+    "advanced_events": [
+      {
+        "event_name": "ad_request",
+        "display_name": "广告请求",
+        "purpose": "广告变现漏斗入口",
+        "expected_frequency": "many",
+        "aliases": [
+          "advertisement_request"
+        ]
+      },
+      {
+        "event_name": "ad_show",
+        "display_name": "广告展示",
+        "purpose": "广告填充与展示率",
+        "expected_frequency": "many",
+        "aliases": [
+          "advertisement_show"
+        ]
+      },
+      {
+        "event_name": "ad_click",
+        "display_name": "广告点击",
+        "purpose": "广告转化",
+        "expected_frequency": "few",
+        "aliases": [
+          "advertisment_click",
+          "advertisement_click"
+        ]
+      }
+    ],
+    "funnels": [
+      {
+        "funnel_id": "ad_funnel",
+        "name": "广告漏斗",
+        "steps": [
+          "ad_request",
+          "ad_show",
+          "ad_click"
+        ],
+        "note": "逐级递减为正常，倒挂即异常"
+      }
+    ]
+  }
+}

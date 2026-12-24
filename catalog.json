@@ -75,6 +75,46 @@
     "path": "./skills/acquisition/ad-delivery-analysis"
   },
   {
+    "id": "ae-analyze-assets-migration",
+    "name": "ae-analyze-assets-migration",
+    "display_name": "DataOps Asset Migration",
+    "description": "Migrate reports, clusters and tags per DataOps guidance, verify mappings and compare both versions.",
+    "category": "analysis-guides",
+    "category_display_name": "分析方法",
+    "tags": [
+      "dataops-migration",
+      "model-mapping",
+      "report-migration",
+      "cluster-migration",
+      "tag-migration",
+      "asset-migration",
+      "cross-source-config"
+    ],
+    "cluster_versions": [
+      "6.0",
+      "6.1"
+    ],
+    "i18n": {
+      "zh": {
+        "name": "DataOps 资产迁移",
+        "description": "按 DataOps 建议迁移报表、分群和标签，校验映射并对比新旧资产。"
+      },
+      "en": {
+        "name": "DataOps Asset Migration",
+        "description": "Migrate reports, clusters and tags per DataOps guidance, verify mappings and compare both versions."
+      },
+      "ja": {
+        "name": "DataOpsアセット移行",
+        "description": "DataOpsの推奨に沿ってレポート、クラスター、タグを移行し、マッピングを検証して移行前後を比較します。"
+      },
+      "ko": {
+        "name": "DataOps 자산 마이그레이션",
+        "description": "DataOps 권장안에 따라 보고서·클러스터·태그를 이관하고 매핑을 검증한 뒤 이관 전후를 비교합니다."
+      }
+    },
+    "path": "./skills/analysis-guides/ae-analyze-assets-migration"
+  },
+  {
     "id": "ae-chart-chooser",
     "name": "ae-chart-chooser",
     "display_name": "Chart Chooser",
@@ -111,6 +151,45 @@
       }
     },
     "path": "./skills/analysis-guides/ae-chart-chooser"
+  },
+  {
+    "id": "ae-data-acceptance",
+    "name": "ae-data-acceptance",
+    "display_name": "Tracking Plan Validation",
+    "description": "Check for unplanned data, type mismatches, high null rates and missing reports against the uploaded tracking plan. Prioritize fixes.",
+    "category": "data-troubleshooting",
+    "category_display_name": "数据排障",
+    "tags": [
+      "data-acceptance",
+      "tracking-check",
+      "acceptance-report",
+      "anomaly-classification",
+      "埋点验收",
+      "数据验收"
+    ],
+    "cluster_versions": [
+      "6.0",
+      "6.1"
+    ],
+    "i18n": {
+      "zh": {
+        "name": "埋点合规验收",
+        "description": "对照已上传的埋点方案，检查未规划上报、类型不一致、空值率和未上报项，按优先级给出修复建议。"
+      },
+      "en": {
+        "name": "Tracking Plan Validation",
+        "description": "Check for unplanned data, type mismatches, high null rates and missing reports against the uploaded tracking plan. Prioritize fixes."
+      },
+      "ja": {
+        "name": "計測プランの検証",
+        "description": "アップロード済みの計測プランと照合し、プラン外の送信、型の不一致、NULL 率の高さ、未送信項目を確認して優先度順に改善案を示します。"
+      },
+      "ko": {
+        "name": "트래킹 계획 검증",
+        "description": "업로드된 트래킹 계획과 대조해 계획 외 전송, 유형 불일치, 높은 NULL 비율과 미전송 항목을 확인하고 우선순위별 개선안을 제시합니다."
+      }
+    },
+    "path": "./skills/data-troubleshooting/ae-data-acceptance"
   },
   {
     "id": "ae-data-delay-troubleshooter",
@@ -195,6 +274,45 @@
       }
     },
     "path": "./skills/acquisition/ae-drama-creative-evaluation"
+  },
+  {
+    "id": "ae-event-completeness",
+    "name": "ae-event-completeness",
+    "display_name": "Event Coverage Assessment",
+    "description": "Assess which metrics and analyses events and user properties support, identify structural anomalies and recommend missing tracking.",
+    "category": "analysis-guides",
+    "category_display_name": "分析方法",
+    "tags": [
+      "event-completeness",
+      "tracking-plan",
+      "missing-events",
+      "user-properties",
+      "coverage-analysis",
+      "trigger-volume"
+    ],
+    "cluster_versions": [
+      "6.0",
+      "6.1"
+    ],
+    "i18n": {
+      "zh": {
+        "name": "事件完整性评估",
+        "description": "评估事件和用户属性能支撑哪些指标和分析场景，识别上报结构异常并建议补充埋点。"
+      },
+      "en": {
+        "name": "Event Coverage Assessment",
+        "description": "Assess which metrics and analyses events and user properties support, identify structural anomalies and recommend missing tracking."
+      },
+      "ja": {
+        "name": "イベント網羅性の評価",
+        "description": "イベントとユーザープロパティで把握できる指標や分析できる内容を評価し、構造上の異常を検出して追加の計測項目を提案します。"
+      },
+      "ko": {
+        "name": "이벤트 완전성 평가",
+        "description": "이벤트와 사용자 속성으로 파악할 수 있는 지표와 분석 범위를 평가하고 구조적 이상을 찾아 추가 트래킹을 제안합니다."
+      }
+    },
+    "path": "./skills/analysis-guides/ae-event-completeness"
   },
   {
     "id": "ae-feishu-data-permission-sync",
@@ -391,6 +509,46 @@
       }
     },
     "path": "./skills/game-operations/ae-guild-activity-analysis"
+  },
+  {
+    "id": "ae-id-fragmentation",
+    "name": "ae-id-fragmentation",
+    "display_name": "ID Fragmentation Diagnosis",
+    "description": "Check for multiple user IDs per person, trace the first account record, and suggest how to fix and verify missing visitor IDs.",
+    "category": "data-troubleshooting",
+    "category_display_name": "数据排障",
+    "tags": [
+      "id-fragmentation",
+      "distinct-id",
+      "account-id",
+      "identity-binding",
+      "server-events",
+      "getDistinctId",
+      "ae-cli"
+    ],
+    "cluster_versions": [
+      "6.0",
+      "6.1"
+    ],
+    "i18n": {
+      "zh": {
+        "name": "ID 割裂诊断",
+        "description": "确认同一用户是否对应多个用户 ID，追溯首条账号数据，定位访客 ID 缺失并给出修复和复查建议。"
+      },
+      "en": {
+        "name": "ID Fragmentation Diagnosis",
+        "description": "Check for multiple user IDs per person, trace the first account record, and suggest how to fix and verify missing visitor IDs."
+      },
+      "ja": {
+        "name": "ID 分断診断",
+        "description": "同一ユーザーに複数のユーザー ID があるか調べ、最初のアカウントデータから訪問者 ID の欠落を追跡して修正・再確認の方法を示します。"
+      },
+      "ko": {
+        "name": "ID 분리 진단",
+        "description": "한 사용자가 여러 사용자 ID로 식별되는지 확인하고 첫 계정 데이터에서 방문자 ID 누락을 추적해 수정 및 재검증 방법을 제안합니다."
+      }
+    },
+    "path": "./skills/data-troubleshooting/ae-id-fragmentation"
   },
   {
     "id": "ae-kb-bootstrap",

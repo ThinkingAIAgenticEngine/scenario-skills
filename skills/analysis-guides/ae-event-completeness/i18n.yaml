@@ -1,0 +1,12 @@
+zh:
+  name: 事件完整性评估
+  description: 评估事件和用户属性能支撑哪些指标和分析场景，识别上报结构异常并建议补充埋点。
+en:
+  name: Event Coverage Assessment
+  description: Assess which metrics and analyses events and user properties support, identify structural anomalies and recommend missing tracking.
+ja:
+  name: イベント網羅性の評価
+  description: イベントとユーザープロパティで把握できる指標や分析できる内容を評価し、構造上の異常を検出して追加の計測項目を提案します。
+ko:
+  name: 이벤트 완전성 평가
+  description: 이벤트와 사용자 속성으로 파악할 수 있는 지표와 분석 범위를 평가하고 구조적 이상을 찾아 추가 트래킹을 제안합니다.

@@ -1,0 +1,284 @@
+{
+  "knowledge_id": "metric-scenarios",
+  "version": "1.0.2",
+  "description": "Metric/scenario knowledge base: each entry answers which assets an analysis requires. This library is the primary key during evaluation; framework files only provide event tiers and funnel rules. Tier drives suggestion priority.",
+  "scenarios": [
+    {
+      "scenario_id": "new_users",
+      "name": "新增用户分析",
+      "tier": "base",
+      "category": null,
+      "required_events": [
+        "register"
+      ],
+      "any_of_event_groups": [],
+      "required_user_properties": [
+        "register_time",
+        "channel"
+      ],
+      "output": "新增用户数、新增渠道分布",
+      "purpose": "衡量拉新规模与渠道构成"
+    },
+    {
+      "scenario_id": "dau",
+      "name": "活跃分析（DAU/WAU/MAU）",
+      "tier": "base",
+      "category": null,
+      "required_events": [],
+      "any_of_event_groups": [
+        [
+          "login",
+          "ta_app_start"
+        ]
+      ],
+      "required_user_properties": [
+        "last_login_time"
+      ],
+      "output": "日/周/月活跃、活跃趋势",
+      "purpose": "衡量产品基本盘"
+    },
+    {
+      "scenario_id": "retention",
+      "name": "留存分析",
+      "tier": "base",
+      "category": null,
+      "required_events": [],
+      "any_of_event_groups": [
+        [
+          "login",
+          "ta_app_start"
+        ]
+      ],
+      "required_user_properties": [
+        "first_login_time"
+      ],
+      "output": "N日留存率、留存曲线",
+      "purpose": "衡量用户粘性与健康度"
+    },
+    {
+      "scenario_id": "online_duration",
+      "name": "在线时长分析",
+      "tier": "base",
+      "category": null,
+      "required_events": [],
+      "any_of_event_groups": [
+        [
+          "logout",
+          "ta_app_end"
+        ]
+      ],
+      "required_user_properties": [],
+      "output": "人均在线时长、时长分布",
+      "purpose": "衡量内容消耗深度"
+    },
+    {
+      "scenario_id": "pay_rate",
+      "name": "付费率与 ARPU",
+      "tier": "base",
+      "category": null,
+      "required_events": [
+        "payment"
+      ],
+      "any_of_event_groups": [
+        [
+          "login",
+          "ta_app_start"
+        ]
+      ],
+      "required_user_properties": [
+        "total_pay_amount"
+      ],
+      "output": "付费率、ARPU、ARPPU",
+      "purpose": "衡量商业化水平"
+    },
+    {
+      "scenario_id": "pay_funnel",
+      "name": "支付漏斗",
+      "tier": "base",
+      "category": null,
+      "required_events": [
+        "order_init",
+        "payment"
+      ],
+      "any_of_event_groups": [],
+      "required_user_properties": [],
+      "output": "下单→支付转化率、失败原因分布",
+      "purpose": "定位支付链路损耗"
+    },
+    {
+      "scenario_id": "ltv",
+      "name": "LTV 分析",
+      "tier": "advanced",
+      "category": null,
+      "required_events": [
+        "payment"
+      ],
+      "any_of_event_groups": [
+        [
+          "login",
+          "ta_app_start"
+        ]
+      ],
+      "required_user_properties": [],
+      "output": "用户生命周期价值曲线、回本周期",
+      "purpose": "评估买量 ROI 与用户质量"
+    },
+    {
+      "scenario_id": "channel_quality",
+      "name": "渠道质量分析",
+      "tier": "base",
+      "category": null,
+      "required_events": [],
+      "any_of_event_groups": [
+        [
+          "login",
+          "ta_app_start"
+        ]
+      ],
+      "required_user_properties": [
+        "channel"
+      ],
+      "output": "分渠道新增/留存/付费对比",
+      "purpose": "优化投放预算分配"
+    },
+    {
+      "scenario_id": "version_track",
+      "name": "版本渗透分析",
+      "tier": "advanced",
+      "category": null,
+      "required_events": [],
+      "any_of_event_groups": [
+        [
+          "login",
+          "ta_app_start"
+        ]
+      ],
+      "required_user_properties": [
+        "client_version"
+      ],
+      "output": "版本分布、新版本渗透率",
+      "purpose": "评估发版效果"
+    },
+    {
+      "scenario_id": "newbie_funnel",
+      "name": "新手转化漏斗",
+      "tier": "base",
+      "category": "game",
+      "required_events": [
+        "register",
+        "guide_completed"
+      ],
+      "any_of_event_groups": [],
+      "required_user_properties": [],
+      "output": "注册→引导完成转化率、流失节点",
+      "purpose": "优化新手期流失"
+    },
+    {
+      "scenario_id": "level_distribution",
+      "name": "等级与成长分析",
+      "tier": "base",
+      "category": "game",
+      "required_events": [
+        "level_up"
+      ],
+      "any_of_event_groups": [],
+      "required_user_properties": [
+        "current_level"
+      ],
+      "output": "等级分布、升级卡点",
+      "purpose": "评估成长节奏与卡点"
+    },
+    {
+      "scenario_id": "economy_balance",
+      "name": "经济产销分析",
+      "tier": "advanced",
+      "category": "game",
+      "required_events": [
+        "resource_change",
+        "item_change"
+      ],
+      "any_of_event_groups": [],
+      "required_user_properties": [
+        "gold",
+        "diamond"
+      ],
+      "output": "资源产出/消耗比、道具产销",
+      "purpose": "防止通胀/通缩，平衡经济系统"
+    },
+    {
+      "scenario_id": "vip_analysis",
+      "name": "VIP 分层分析",
+      "tier": "advanced",
+      "category": "game",
+      "required_events": [
+        "vip_levelup"
+      ],
+      "any_of_event_groups": [],
+      "required_user_properties": [
+        "vip_level",
+        "total_pay_amount"
+      ],
+      "output": "VIP 等级分布、各级付费贡献",
+      "purpose": "大R运营与付费深度分析"
+    },
+    {
+      "scenario_id": "gacha_analysis",
+      "name": "抽卡转化分析",
+      "tier": "category",
+      "category": "card-game",
+      "required_events": [
+        "draw_card"
+      ],
+      "any_of_event_groups": [],
+      "required_user_properties": [],
+      "output": "抽卡频次、保底触发、卡池偏好",
+      "purpose": "优化卡池设计与商业化"
+    },
+    {
+      "scenario_id": "hero_develop",
+      "name": "养成深度分析",
+      "tier": "category",
+      "category": "card-game",
+      "required_events": [
+        "hero"
+      ],
+      "any_of_event_groups": [],
+      "required_user_properties": [
+        "power"
+      ],
+      "output": "英雄养成深度分布、养成卡点",
+      "purpose": "评估养成线健康度"
+    },
+    {
+      "scenario_id": "guild_analysis",
+      "name": "联盟渗透分析",
+      "tier": "category",
+      "category": "slg-game",
+      "required_events": [
+        "join_guild"
+      ],
+      "any_of_event_groups": [
+        [
+          "register"
+        ]
+      ],
+      "required_user_properties": [],
+      "output": "联盟加入率、联盟活跃度",
+      "purpose": "评估社交体系健康度"
+    },
+    {
+      "scenario_id": "exploit_efficiency",
+      "name": "采集产出效率",
+      "tier": "category",
+      "category": "slg-game",
+      "required_events": [
+        "resource_exploitation",
+        "resource_change"
+      ],
+      "any_of_event_groups": [],
+      "required_user_properties": [],
+      "output": "采集频次、产出效率",
+      "purpose": "平衡资源产出节奏"
+    }
+  ]
+}

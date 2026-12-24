@@ -1,0 +1,34 @@
+{
+  "project_id": "demo-project",
+  "scenario_source": "user_provided",
+  "date_range": {
+    "start_date": "2026-10-01",
+    "end_date": "2026-10-27"
+  },
+  "defined_events": [
+    {"event_name": "app_start"},
+    {"event_name": "login"},
+    {"event_name": "payment_success"}
+  ],
+  "observed_events": [
+    {"event_name": "app_start", "event_count": 1200, "user_count": 800,
+     "sources": [{"data_source": "Client_SDK", "lib": "Android", "event_count": 700},
+                 {"data_source": "Client_SDK", "lib": "iOS", "event_count": 500}]},
+    {"event_name": "login", "event_count": 12, "user_count": 10,
+     "sources": [{"data_source": "Restful_API", "lib": "", "event_count": 12}]}
+  ],
+  "business_scenarios": [
+    {
+      "scenario_id": "engagement",
+      "name": "活跃分析",
+      "required_events": ["app_start"]
+    },
+    {
+      "scenario_id": "payment",
+      "name": "付费分析",
+      "required_events": ["login", "payment_success"],
+      "any_of_event_groups": [["order_init", "payment"]]
+    }
+  ],
+  "assumptions": []
+}

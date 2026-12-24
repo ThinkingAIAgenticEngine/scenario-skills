@@ -1,0 +1,119 @@
+{
+  "framework_id": "mmo-game",
+  "version": "1.0.0",
+  "category_name": "MMO",
+  "extends": "base-game",
+  "source": "Distilled from MMO customer plans (fields are heuristic reference; adaptation allowed)",
+  "tiers": {
+    "category_events": [
+      {
+        "event_name": "dungeon_run",
+        "display_name": "副本战斗",
+        "purpose": "PVE 参与与通关率",
+        "expected_frequency": "many",
+        "aliases": [
+          "pve_start",
+          "pve_finish"
+        ]
+      },
+      {
+        "event_name": "idle_hang",
+        "display_name": "野外挂机",
+        "purpose": "挂机时长与效率",
+        "expected_frequency": "many",
+        "aliases": [
+          "start_hang",
+          "end_hang"
+        ]
+      },
+      {
+        "event_name": "arena",
+        "display_name": "竞技场",
+        "purpose": "PVP 参与与段位",
+        "expected_frequency": "daily",
+        "aliases": [
+          "arena_start",
+          "arena_result"
+        ]
+      },
+      {
+        "event_name": "guild_operate",
+        "display_name": "战盟/公会玩法",
+        "purpose": "公会社交渗透",
+        "expected_frequency": "daily",
+        "aliases": [
+          "guild_create",
+          "guild_join",
+          "guild_game",
+          "guild_leave",
+          "guild_manage"
+        ]
+      },
+      {
+        "event_name": "role_develop",
+        "display_name": "角色养成",
+        "purpose": "装备/技能/符石养成深度",
+        "expected_frequency": "many",
+        "aliases": [
+          "item_feed",
+          "role_change"
+        ]
+      },
+      {
+        "event_name": "appearance_change",
+        "display_name": "外观变化",
+        "purpose": "时装/称号/头像商业化",
+        "expected_frequency": "few",
+        "aliases": [
+          "clothes",
+          "title",
+          "photo"
+        ]
+      },
+      {
+        "event_name": "map_explore",
+        "display_name": "地图探索",
+        "purpose": "世界探索进度",
+        "expected_frequency": "many"
+      }
+    ],
+    "advanced_events": [
+      {
+        "event_name": "season_progress",
+        "display_name": "赛季进度",
+        "purpose": "赛季制运营分析（定时快照，独立虚拟账号）",
+        "expected_frequency": "daily"
+      },
+      {
+        "event_name": "rank_event",
+        "display_name": "排行榜快照",
+        "purpose": "竞争生态分析（定时快照，独立虚拟账号）",
+        "expected_frequency": "daily"
+      },
+      {
+        "event_name": "load_track",
+        "display_name": "加载耗时",
+        "purpose": "性能体验分析",
+        "expected_frequency": "many",
+        "aliases": [
+          "load_start",
+          "load_finish",
+          "initialization_start",
+          "initialization_finish"
+        ]
+      }
+    ],
+    "funnels": [
+      {
+        "funnel_id": "guild_funnel",
+        "name": "公会漏斗",
+        "steps": [
+          "register",
+          "guild_operate",
+          "arena"
+        ],
+        "note": "逐级递减为正常"
+      }
+    ]
+  }
+}

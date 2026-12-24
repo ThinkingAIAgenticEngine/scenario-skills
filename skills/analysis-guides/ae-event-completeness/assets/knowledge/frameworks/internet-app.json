@@ -1,0 +1,123 @@
+{
+  "framework_id": "internet-app",
+  "version": "1.2.0",
+  "category_name": "Internet app",
+  "extends": null,
+  "source": "Distilled from the common parts of multiple internet-customer tracking plans",
+  "tiers": {
+    "base_events": [
+      {
+        "event_name": "ta_app_install",
+        "display_name": "app安装",
+        "purpose": "新增设备统计",
+        "expected_source": "client",
+        "expected_frequency": "once",
+        "auto_collected": true
+      },
+      {
+        "event_name": "ta_app_start",
+        "display_name": "app启动",
+        "purpose": "活跃统计",
+        "expected_source": "client",
+        "expected_frequency": "many",
+        "auto_collected": true
+      },
+      {
+        "event_name": "ta_app_end",
+        "display_name": "app关闭",
+        "purpose": "使用时长",
+        "expected_source": "client",
+        "expected_frequency": "many",
+        "auto_collected": true
+      },
+      {
+        "event_name": "device_active",
+        "display_name": "设备激活",
+        "purpose": "设备新增",
+        "expected_source": "client",
+        "expected_frequency": "once"
+      },
+      {
+        "event_name": "register",
+        "display_name": "用户注册",
+        "purpose": "新增用户统计",
+        "expected_source": "server",
+        "expected_frequency": "once"
+      },
+      {
+        "event_name": "login",
+        "display_name": "用户登录",
+        "purpose": "活跃与留存",
+        "expected_source": "any",
+        "expected_frequency": "daily"
+      },
+      {
+        "event_name": "recharge",
+        "display_name": "发起充值",
+        "purpose": "付费漏斗入口",
+        "expected_source": "client",
+        "expected_frequency": "few",
+        "aliases": [
+          "order_init"
+        ]
+      },
+      {
+        "event_name": "recharge_success",
+        "display_name": "充值成功",
+        "purpose": "收入统计",
+        "expected_source": "server",
+        "expected_frequency": "few",
+        "aliases": [
+          "payment",
+          "order_finish"
+        ]
+      },
+      {
+        "event_name": "search",
+        "display_name": "搜索",
+        "purpose": "需求发现与内容分发",
+        "expected_source": "client",
+        "expected_frequency": "many"
+      },
+      {
+        "event_name": "share",
+        "display_name": "分享",
+        "purpose": "传播与裂变分析",
+        "expected_source": "client",
+        "expected_frequency": "few",
+        "aliases": [
+          "share_music"
+        ]
+      }
+    ],
+    "funnels": [
+      {
+        "funnel_id": "pay_funnel",
+        "name": "付费漏斗",
+        "steps": [
+          "recharge",
+          "recharge_success"
+        ],
+        "note": "逐级递减为正常，倒挂即异常"
+      }
+    ],
+    "frequency_rules": [
+      {
+        "frequency": "once",
+        "rule": "人均触发约 1 次；人均明显大于 1（如 >2）视为重复上报嫌疑"
+      },
+      {
+        "frequency": "daily",
+        "rule": "人均每天约 1 次；量级应随 DAU 同向波动"
+      },
+      {
+        "frequency": "few",
+        "rule": "低频事件，人数远小于 DAU 属正常"
+      },
+      {
+        "frequency": "many",
+        "rule": "高频事件，次数显著大于人数属正常"
+      }
+    ]
+  }
+}
