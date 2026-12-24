@@ -1,0 +1,12 @@
+zh:
+  name: 埋点合规验收
+  description: 对照已上传的埋点方案，检查未规划上报、类型不一致、空值率和未上报项，按优先级给出修复建议。
+en:
+  name: Tracking Plan Validation
+  description: Check for unplanned data, type mismatches, high null rates and missing reports against the uploaded tracking plan. Prioritize fixes.
+ja:
+  name: 計測プランの検証
+  description: アップロード済みの計測プランと照合し、プラン外の送信、型の不一致、NULL 率の高さ、未送信項目を確認して優先度順に改善案を示します。
+ko:
+  name: 트래킹 계획 검증
+  description: 업로드된 트래킹 계획과 대조해 계획 외 전송, 유형 불일치, 높은 NULL 비율과 미전송 항목을 확인하고 우선순위별 개선안을 제시합니다.

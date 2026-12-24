@@ -1,0 +1,6 @@
+{
+  "event_table": "\"hive\".\"ta\".\"v_event_2\"",
+  "start_date": "2026-10-26",
+  "end_date": "2026-11-01",
+  "limit": 10
+}

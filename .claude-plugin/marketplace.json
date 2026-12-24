@@ -9,7 +9,9 @@
       "source": "./",
       "skills": [
         "./skills/analysis-guides/ab-test-analysis",
+        "./skills/analysis-guides/ae-analyze-assets-migration",
         "./skills/analysis-guides/ae-chart-chooser",
+        "./skills/analysis-guides/ae-event-completeness",
         "./skills/analysis-guides/ae-finance-document-review",
         "./skills/analysis-guides/ae-kb-bootstrap",
         "./skills/analysis-guides/ae-tag-history-version",
@@ -40,7 +42,9 @@
       "description": "数据排障 / data-troubleshooting",
       "source": "./",
       "skills": [
+        "./skills/data-troubleshooting/ae-data-acceptance",
         "./skills/data-troubleshooting/ae-data-delay-troubleshooter",
+        "./skills/data-troubleshooting/ae-id-fragmentation",
         "./skills/data-troubleshooting/ae-physical-property-governance",
         "./skills/data-troubleshooting/ae-same-report-debug",
         "./skills/data-troubleshooting/dashboard-no-data-troubleshooting",

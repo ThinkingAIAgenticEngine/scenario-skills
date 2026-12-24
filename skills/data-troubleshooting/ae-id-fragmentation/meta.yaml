@@ -1,0 +1,30 @@
+id: ae-id-fragmentation
+name: ae-id-fragmentation
+kind: scenario
+display_name: ID Fragmentation Diagnosis
+description: Check for multiple user IDs per person, trace the first account record, and suggest how to fix and verify missing visitor IDs.
+category: data-troubleshooting
+tags:
+  - id-fragmentation
+  - distinct-id
+  - account-id
+  - identity-binding
+  - server-events
+  - getDistinctId
+  - ae-cli
+cluster_versions:
+  - "6.0"
+  - "6.1"
+languages:
+  - zh
+  - en
+  - ja
+  - ko
+source:
+  type: skill-hub
+  skill_hub_id: 350
+  version_seq: 1
+owners: []
+status: approved
+translation_status: approved
+updated_at: "2026-12-23T08:50:55.417Z"

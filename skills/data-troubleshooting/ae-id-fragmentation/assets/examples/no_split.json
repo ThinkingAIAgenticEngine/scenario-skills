@@ -1,0 +1,18 @@
+{
+  "project_id": "demo-project",
+  "start_date": "2026-10-01",
+  "end_date": "2026-10-27",
+  "event_table": "hive.ta.v_event_1",
+  "user_table": "hive.ta.v_user_1",
+  "server_lib_values": [
+    "Java",
+    "Python",
+    "Restful"
+  ],
+  "event_name_column": "$part_event",
+  "event_time_column": "#event_time",
+  "device_id_column": "#device_id",
+  "split_rows": [],
+  "cause_checks": [],
+  "server_missing_rows": []
+}

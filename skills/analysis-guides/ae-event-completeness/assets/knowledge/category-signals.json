@@ -1,0 +1,46 @@
+{
+  "knowledge_id": "category-signals",
+  "version": "1.0.0",
+  "description": "Category detection signals. Keep in sync with category-detection.md. One strong signal or two weak signals suggest a category.",
+  "game_signals": {
+    "strong": ["level_up", "guide_completed", "guide_complete"],
+    "weak_props": ["power", "server_id", "role_id", "role_name", "vip_level"]
+  },
+  "categories": {
+    "card-game": {
+      "strong": ["draw_card", "lottery", "recruit", "wish", "hero_upgrade", "hero_star_up"],
+      "strong_prefixes": ["hero_"],
+      "weak": ["team", "unlock"]
+    },
+    "slg-game": {
+      "strong": ["join_guild", "add_guild", "expedition", "troops_training", "resource_exploitation"],
+      "strong_prefixes": [],
+      "weak": ["hospital", "research", "bank"]
+    },
+    "sim-management": {
+      "strong": ["shop_manage", "house_extend", "trade_battle", "building_upgrade"],
+      "strong_prefixes": ["guest_", "building_", "intimate_"],
+      "weak": ["pet", "fish_pond", "academy"]
+    },
+    "casual-game": {
+      "strong": ["level_start", "level_end", "combat_start", "ad_request", "ad_show"],
+      "strong_prefixes": ["tixian_"],
+      "weak": ["sign", "sign_in", "revive", "energy"]
+    },
+    "mmo-game": {
+      "strong": ["arena", "arena_start", "map_explore"],
+      "strong_prefixes": ["guild_", "pve_", "hang"],
+      "weak": ["clothes", "title", "season_progress", "idle_hang"]
+    },
+    "fishing-game": {
+      "strong": ["catch_fish", "fishing"],
+      "strong_prefixes": ["fish"],
+      "weak": ["turret", "boss_fish", "poker"]
+    },
+    "internet-app": {
+      "strong": ["play_music", "search", "share"],
+      "strong_prefixes": ["room_"],
+      "weak": ["gift", "cart", "order"]
+    }
+  }
+}

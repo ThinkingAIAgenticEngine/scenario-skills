@@ -1,0 +1,12 @@
+zh:
+  name: ID 割裂诊断
+  description: 确认同一用户是否对应多个用户 ID，追溯首条账号数据，定位访客 ID 缺失并给出修复和复查建议。
+en:
+  name: ID Fragmentation Diagnosis
+  description: Check for multiple user IDs per person, trace the first account record, and suggest how to fix and verify missing visitor IDs.
+ja:
+  name: ID 分断診断
+  description: 同一ユーザーに複数のユーザー ID があるか調べ、最初のアカウントデータから訪問者 ID の欠落を追跡して修正・再確認の方法を示します。
+ko:
+  name: ID 분리 진단
+  description: 한 사용자가 여러 사용자 ID로 식별되는지 확인하고 첫 계정 데이터에서 방문자 ID 누락을 추적해 수정 및 재검증 방법을 제안합니다.

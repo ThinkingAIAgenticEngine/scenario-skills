@@ -1,0 +1,29 @@
+{
+  "project_id": "demo-project",
+  "scenario_source": "user_provided",
+  "date_range": {
+    "start_date": "2026-10-01",
+    "end_date": "2026-10-27"
+  },
+  "defined_events": [
+    {"event_name": "app_start"},
+    {"event_name": "login"}
+  ],
+  "observed_events": [
+    {"event_name": "app_start", "event_count": 1200},
+    {"event_name": "login", "event_count": 12}
+  ],
+  "business_scenarios": [
+    {
+      "scenario_id": "engagement",
+      "name": "活跃分析",
+      "required_events": ["app_start"]
+    },
+    {
+      "scenario_id": "payment",
+      "name": "付费分析",
+      "required_events": ["login", "payment_success"]
+    }
+  ],
+  "assumptions": []
+}

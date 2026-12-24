@@ -1,0 +1,153 @@
+{
+  "ok": true,
+  "data": {
+    "check_time": "2026-11-02 16:59:31",
+    "creator_user_name": "测试账号",
+    "check_scope": {
+      "check_scope": {
+        "has_empty_check": false,
+        "prop_null_value_threshold": 100,
+        "check_data_types": [
+          "user_data"
+        ]
+      },
+      "result_scope": {
+        "user_results": [
+          "missing_user_prop",
+          "unplanned_user_prop",
+          "type_error_user_prop"
+        ]
+      },
+      "project_id": 2
+    },
+    "open_id": "TG-18acfc8c-568f-44a0-a43a-a2f2301ba560",
+    "check_result": {
+      "check_result_type": "result_has_problem",
+      "user_result": {
+        "user_prop_details": [
+          {
+            "display_name": "广告id",
+            "prop_null_rate": 30,
+            "prop_name": "ad",
+            "result_type": "success"
+          },
+          {
+            "display_name": "广告组ID",
+            "prop_null_rate": 30,
+            "prop_name": "ad_set",
+            "result_type": "success"
+          },
+          {
+            "display_name": "广告Campaign",
+            "prop_null_rate": 30,
+            "prop_name": "campaign",
+            "result_type": "success"
+          },
+          {
+            "display_name": "渠道",
+            "prop_null_rate": 0.01,
+            "prop_name": "channel",
+            "result_type": "success"
+          },
+          {
+            "display_name": "当前等级",
+            "details": [
+              {
+                "detail_desc": "Prop  not in tracking plan, but reported.",
+                "error_type": "unplanned_prop"
+              }
+            ],
+            "prop_null_rate": 0.01,
+            "prop_name": "current_level",
+            "result_type": "abnormal"
+          },
+          {
+            "display_name": "首次登录时间",
+            "prop_null_rate": 0.01,
+            "prop_name": "first_login_time",
+            "result_type": "success"
+          },
+          {
+            "display_name": "首次付费等级",
+            "prop_null_rate": 61.85,
+            "prop_name": "first_pay_level",
+            "result_type": "success"
+          },
+          {
+            "display_name": "首次付费时间",
+            "prop_null_rate": 61.85,
+            "prop_name": "first_pay_time",
+            "result_type": "success"
+          },
+          {
+            "display_name": "家族id",
+            "details": [
+              {
+                "report_type": "number",
+                "detail_desc": "Property  type does not match. Reported as [number], while planned as [string].",
+                "plan_type": "string",
+                "error_type": "type_not_match_prop"
+              }
+            ],
+            "prop_null_rate": 41.41,
+            "prop_name": "guild_id",
+            "result_type": "abnormal"
+          },
+          {
+            "details": [
+              {
+                "detail_desc": "Property  is in tracking plan, but not reported.",
+                "error_type": "missing_prop"
+              }
+            ],
+            "prop_name": "jhgj",
+            "result_type": "abnormal"
+          },
+          {
+            "display_name": "最后登录时间",
+            "prop_null_rate": 0.01,
+            "prop_name": "last_login_time",
+            "result_type": "success"
+          },
+          {
+            "display_name": "关卡进度",
+            "prop_null_rate": 2.51,
+            "prop_name": "max_battle_id",
+            "result_type": "success"
+          },
+          {
+            "display_name": "成本买量渠道",
+            "prop_null_rate": 0.01,
+            "prop_name": "media_source",
+            "result_type": "success"
+          },
+          {
+            "display_name": "用户新增时间",
+            "prop_null_rate": 0.01,
+            "prop_name": "register_time",
+            "result_type": "success"
+          },
+          {
+            "display_name": "累计付费金额",
+            "prop_null_rate": 61.85,
+            "prop_name": "total_pay_amount",
+            "result_type": "success"
+          },
+          {
+            "display_name": "升级后vip等级",
+            "prop_null_rate": 0.01,
+            "prop_name": "vip_level",
+            "result_type": "success"
+          }
+        ]
+      }
+    },
+    "project_id": 2,
+    "uuid": "ad6fe118-6b0a-47ee-9708-a76e61c76009"
+  },
+  "meta": {
+    "capability_id": "tracking.check.get",
+    "invocation_id": "60663084-269c-4cd9-835b-c46623062507",
+    "request_id": "cli_9099934b1fd39e42537cd428e0bb3090"
+  }
+}

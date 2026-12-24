@@ -1,0 +1,29 @@
+id: ae-event-completeness
+name: ae-event-completeness
+kind: scenario
+display_name: Event Coverage Assessment
+description: Assess which metrics and analyses events and user properties support, identify structural anomalies and recommend missing tracking.
+category: analysis-guides
+tags:
+  - event-completeness
+  - tracking-plan
+  - missing-events
+  - user-properties
+  - coverage-analysis
+  - trigger-volume
+cluster_versions:
+  - "6.0"
+  - "6.1"
+languages:
+  - zh
+  - en
+  - ja
+  - ko
+source:
+  type: skill-hub
+  skill_hub_id: 349
+  version_seq: 1
+owners: []
+status: approved
+translation_status: approved
+updated_at: "2026-12-23T08:50:55.417Z"

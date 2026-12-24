@@ -1,0 +1,539 @@
+{
+  "project_id": 2,
+  "date_range": {
+    "start_date": "2026-11-21",
+    "end_date": "2026-11-27"
+  },
+  "defined_events": [
+    {
+      "event_name": "activity_attend"
+    },
+    {
+      "event_name": "add_guild"
+    },
+    {
+      "event_name": "attend_arena"
+    },
+    {
+      "event_name": "battle_lost"
+    },
+    {
+      "event_name": "battle_start"
+    },
+    {
+      "event_name": "battle_win"
+    },
+    {
+      "event_name": "cost"
+    },
+    {
+      "event_name": "create_guild"
+    },
+    {
+      "event_name": "device_active"
+    },
+    {
+      "event_name": "diamond_consume"
+    },
+    {
+      "event_name": "diamond_get"
+    },
+    {
+      "event_name": "draw_card"
+    },
+    {
+      "event_name": "get_item"
+    },
+    {
+      "event_name": "gold_consume"
+    },
+    {
+      "event_name": "gold_get"
+    },
+    {
+      "event_name": "guide_completed"
+    },
+    {
+      "event_name": "guild_activity"
+    },
+    {
+      "event_name": "hero_star_up"
+    },
+    {
+      "event_name": "hero_upgrade"
+    },
+    {
+      "event_name": "leave_guild"
+    },
+    {
+      "event_name": "level_up"
+    },
+    {
+      "event_name": "login"
+    },
+    {
+      "event_name": "logout"
+    },
+    {
+      "event_name": "online"
+    },
+    {
+      "event_name": "order_init"
+    },
+    {
+      "event_name": "payment"
+    },
+    {
+      "event_name": "register"
+    },
+    {
+      "event_name": "shop_buy"
+    },
+    {
+      "event_name": "tower_challenge"
+    },
+    {
+      "event_name": "use_item"
+    },
+    {
+      "event_name": "vip_levelup"
+    }
+  ],
+  "observed_events": [
+    {
+      "event_name": "gold_get",
+      "event_count": 908524,
+      "user_count": 13100,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 908524
+        }
+      ]
+    },
+    {
+      "event_name": "get_item",
+      "event_count": 665959,
+      "user_count": 13100,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 665959
+        }
+      ]
+    },
+    {
+      "event_name": "battle_start",
+      "event_count": 533959,
+      "user_count": 12852,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 533959
+        }
+      ]
+    },
+    {
+      "event_name": "online",
+      "event_count": 524160,
+      "user_count": 1,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 524160
+        }
+      ]
+    },
+    {
+      "event_name": "battle_win",
+      "event_count": 472415,
+      "user_count": 12840,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 472415
+        }
+      ]
+    },
+    {
+      "event_name": "diamond_get",
+      "event_count": 419103,
+      "user_count": 13099,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 419103
+        }
+      ]
+    },
+    {
+      "event_name": "activity_attend",
+      "event_count": 178063,
+      "user_count": 12130,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 178063
+        }
+      ]
+    },
+    {
+      "event_name": "attend_arena",
+      "event_count": 167674,
+      "user_count": 9247,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 167674
+        }
+      ]
+    },
+    {
+      "event_name": "gold_consume",
+      "event_count": 147257,
+      "user_count": 11623,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 147257
+        }
+      ]
+    },
+    {
+      "event_name": "diamond_consume",
+      "event_count": 146303,
+      "user_count": 11644,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 146303
+        }
+      ]
+    },
+    {
+      "event_name": "shop_buy",
+      "event_count": 115243,
+      "user_count": 11040,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 115243
+        }
+      ]
+    },
+    {
+      "event_name": "guild_activity",
+      "event_count": 105599,
+      "user_count": 8134,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 105599
+        }
+      ]
+    },
+    {
+      "event_name": "use_item",
+      "event_count": 102685,
+      "user_count": 10835,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 102685
+        }
+      ]
+    },
+    {
+      "event_name": "tower_challenge",
+      "event_count": 102442,
+      "user_count": 10328,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 102442
+        }
+      ]
+    },
+    {
+      "event_name": "hero_upgrade",
+      "event_count": 98078,
+      "user_count": 10831,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 98078
+        }
+      ]
+    },
+    {
+      "event_name": "logout",
+      "event_count": 97536,
+      "user_count": 13091,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 97536
+        }
+      ]
+    },
+    {
+      "event_name": "login",
+      "event_count": 97518,
+      "user_count": 13082,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 97518
+        }
+      ]
+    },
+    {
+      "event_name": "level_up",
+      "event_count": 96685,
+      "user_count": 12622,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 96685
+        }
+      ]
+    },
+    {
+      "event_name": "guide_completed",
+      "event_count": 92429,
+      "user_count": 9146,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 92429
+        }
+      ]
+    },
+    {
+      "event_name": "battle_lost",
+      "event_count": 61564,
+      "user_count": 7220,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 61564
+        }
+      ]
+    },
+    {
+      "event_name": "draw_card",
+      "event_count": 55372,
+      "user_count": 10134,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 55372
+        }
+      ]
+    },
+    {
+      "event_name": "order_init",
+      "event_count": 33052,
+      "user_count": 6344,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 33052
+        }
+      ]
+    },
+    {
+      "event_name": "payment",
+      "event_count": 31005,
+      "user_count": 6223,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 31005
+        }
+      ]
+    },
+    {
+      "event_name": "device_active",
+      "event_count": 8644,
+      "user_count": 8644,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 8644
+        }
+      ]
+    },
+    {
+      "event_name": "register",
+      "event_count": 8644,
+      "user_count": 8644,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 8644
+        }
+      ]
+    },
+    {
+      "event_name": "vip_levelup",
+      "event_count": 7558,
+      "user_count": 5006,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 7558
+        }
+      ]
+    },
+    {
+      "event_name": "add_guild",
+      "event_count": 5430,
+      "user_count": 5304,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 5430
+        }
+      ]
+    },
+    {
+      "event_name": "hero_star_up",
+      "event_count": 4608,
+      "user_count": 2121,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 4608
+        }
+      ]
+    },
+    {
+      "event_name": "leave_guild",
+      "event_count": 355,
+      "user_count": 344,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 355
+        }
+      ]
+    },
+    {
+      "event_name": "create_guild",
+      "event_count": 72,
+      "user_count": 70,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 72
+        }
+      ]
+    },
+    {
+      "event_name": "cost",
+      "event_count": 49,
+      "user_count": 1,
+      "sources": [
+        {
+          "data_source": "Restful_API",
+          "lib": null,
+          "event_count": 49
+        }
+      ]
+    }
+  ],
+  "user_properties": [
+    {
+      "prop_name": "register_time",
+      "display_name": "用户新增时间"
+    },
+    {
+      "prop_name": "channel",
+      "display_name": "渠道"
+    },
+    {
+      "prop_name": "first_login_time",
+      "display_name": "首次登录时间"
+    },
+    {
+      "prop_name": "last_login_time",
+      "display_name": "最后登录时间"
+    },
+    {
+      "prop_name": "max_battle_id",
+      "display_name": "关卡进度"
+    },
+    {
+      "prop_name": "current_level",
+      "display_name": "当前等级"
+    },
+    {
+      "prop_name": "guild_id",
+      "display_name": "家族id"
+    },
+    {
+      "prop_name": "total_pay_amount",
+      "display_name": "累计付费金额"
+    },
+    {
+      "prop_name": "first_pay_level",
+      "display_name": "首次付费等级"
+    },
+    {
+      "prop_name": "first_pay_time",
+      "display_name": "首次付费时间"
+    },
+    {
+      "prop_name": "vip_level",
+      "display_name": "升级后vip等级"
+    },
+    {
+      "prop_name": "media_source",
+      "display_name": "成本买量渠道"
+    },
+    {
+      "prop_name": "ad",
+      "display_name": "广告id"
+    },
+    {
+      "prop_name": "campaign",
+      "display_name": "广告Campaign"
+    },
+    {
+      "prop_name": "ad_set",
+      "display_name": "广告组ID"
+    }
+  ],
+  "notes": "demo 项目无独立方案清单，defined_events 按降级策略以实际上报事件代替"
+}

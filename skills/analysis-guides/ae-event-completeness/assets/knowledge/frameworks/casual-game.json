@@ -1,0 +1,138 @@
+{
+  "framework_id": "casual-game",
+  "version": "1.0.0",
+  "category_name": "Casual/hyper-casual game",
+  "extends": "base-game",
+  "source": "Distilled from casual-game customer plans (fields are heuristic reference; adaptation allowed)",
+  "tiers": {
+    "category_events": [
+      {
+        "event_name": "level_start",
+        "display_name": "关卡开始",
+        "purpose": "关卡参与",
+        "expected_frequency": "many",
+        "aliases": [
+          "combat_start"
+        ]
+      },
+      {
+        "event_name": "level_end",
+        "display_name": "关卡结束",
+        "purpose": "通过率与流失卡点",
+        "expected_frequency": "many",
+        "aliases": [
+          "combat_end"
+        ]
+      },
+      {
+        "event_name": "revive",
+        "display_name": "复活",
+        "purpose": "难度与卡点分析",
+        "expected_frequency": "many"
+      },
+      {
+        "event_name": "prop_use",
+        "display_name": "道具使用",
+        "purpose": "道具消耗分析",
+        "expected_frequency": "many"
+      },
+      {
+        "event_name": "energy_change",
+        "display_name": "体力变动",
+        "purpose": "体力经济分析",
+        "expected_frequency": "many"
+      },
+      {
+        "event_name": "ad_request",
+        "display_name": "广告请求",
+        "purpose": "广告变现漏斗入口",
+        "expected_frequency": "many"
+      },
+      {
+        "event_name": "ad_show",
+        "display_name": "广告展示",
+        "purpose": "广告填充与展示率",
+        "expected_frequency": "many",
+        "aliases": [
+          "advertisement_show"
+        ]
+      },
+      {
+        "event_name": "ad_click",
+        "display_name": "广告点击",
+        "purpose": "广告转化",
+        "expected_frequency": "few",
+        "aliases": [
+          "advertisment_click",
+          "advertisement_click"
+        ]
+      },
+      {
+        "event_name": "daily_task",
+        "display_name": "每日任务",
+        "purpose": "日常活跃驱动",
+        "expected_frequency": "daily",
+        "aliases": [
+          "task_click"
+        ]
+      },
+      {
+        "event_name": "sign_in",
+        "display_name": "签到",
+        "purpose": "留存驱动分析",
+        "expected_frequency": "daily",
+        "aliases": [
+          "sign"
+        ]
+      }
+    ],
+    "advanced_events": [
+      {
+        "event_name": "return_reward",
+        "display_name": "回归奖励",
+        "purpose": "回流用户运营",
+        "expected_frequency": "few"
+      },
+      {
+        "event_name": "rate_us",
+        "display_name": "评价引导",
+        "purpose": "评分转化",
+        "expected_frequency": "few",
+        "aliases": [
+          "rate_us_show"
+        ]
+      },
+      {
+        "event_name": "withdraw",
+        "display_name": "提现（网赚类）",
+        "purpose": "网赚提现漏斗",
+        "expected_frequency": "few",
+        "aliases": [
+          "tixian_now",
+          "tixian_pay_success"
+        ]
+      }
+    ],
+    "funnels": [
+      {
+        "funnel_id": "ad_funnel",
+        "name": "广告漏斗",
+        "steps": [
+          "ad_request",
+          "ad_show",
+          "ad_click"
+        ],
+        "note": "逐级递减为正常，倒挂即异常"
+      },
+      {
+        "funnel_id": "level_funnel",
+        "name": "关卡漏斗",
+        "steps": [
+          "level_start",
+          "level_end"
+        ],
+        "note": "结束含失败；结束数应不超过开始数"
+      }
+    ]
+  }
+}

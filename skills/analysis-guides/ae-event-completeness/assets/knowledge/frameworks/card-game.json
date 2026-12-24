@@ -1,0 +1,111 @@
+{
+  "framework_id": "card-game",
+  "version": "1.2.0",
+  "category_name": "Card/idle game",
+  "extends": "base-game",
+  "source": "Distilled from the generic tracking template's progression/gameplay/gacha modules plus card-game customer plans (fields are heuristic reference; adaptation allowed)",
+  "tiers": {
+    "category_events": [
+      {
+        "event_name": "draw_card",
+        "display_name": "抽卡",
+        "purpose": "抽卡转化与保底分析",
+        "expected_source": "server",
+        "expected_frequency": "many",
+        "aliases": [
+          "lottery",
+          "recruit",
+          "wish"
+        ]
+      },
+      {
+        "event_name": "hero",
+        "display_name": "英雄养成",
+        "purpose": "养成深度（获得/升级/突破/升星）",
+        "expected_source": "server",
+        "expected_frequency": "many",
+        "aliases": [
+          "hero_upgrade",
+          "hero_star_up"
+        ]
+      },
+      {
+        "event_name": "equip",
+        "display_name": "装备养成",
+        "purpose": "装备获得/合成/穿戴",
+        "expected_source": "server",
+        "expected_frequency": "many"
+      },
+      {
+        "event_name": "team",
+        "display_name": "阵容变化",
+        "purpose": "阵容搭配分析",
+        "expected_source": "client",
+        "expected_frequency": "many"
+      },
+      {
+        "event_name": "combat",
+        "display_name": "战斗",
+        "purpose": "玩法参与与通过率",
+        "expected_source": "server",
+        "expected_frequency": "many",
+        "aliases": [
+          "battle",
+          "battle_end",
+          "battle_lost",
+          "battle_start",
+          "battle_win"
+        ]
+      },
+      {
+        "event_name": "main_fight",
+        "display_name": "战役",
+        "purpose": "主线推进与卡点",
+        "expected_source": "server",
+        "expected_frequency": "many"
+      },
+      {
+        "event_name": "resource_card",
+        "display_name": "资源副本",
+        "purpose": "日常副本参与",
+        "expected_source": "server",
+        "expected_frequency": "daily"
+      }
+    ],
+    "advanced_events": [
+      {
+        "event_name": "activity_attend",
+        "display_name": "运营活动",
+        "purpose": "活动参与分析",
+        "expected_source": "server",
+        "expected_frequency": "daily"
+      },
+      {
+        "event_name": "mail",
+        "display_name": "领取邮件奖励",
+        "purpose": "福利触达分析",
+        "expected_source": "server",
+        "expected_frequency": "daily"
+      },
+      {
+        "event_name": "cdk_use",
+        "display_name": "兑换码兑换",
+        "purpose": "渠道活动效果",
+        "expected_source": "server",
+        "expected_frequency": "few"
+      }
+    ],
+    "funnels": [
+      {
+        "funnel_id": "newbie_funnel",
+        "name": "新手漏斗",
+        "steps": [
+          "register",
+          "guide_completed",
+          "combat"
+        ],
+        "note": "逐级递减为正常，倒挂即异常"
+      }
+    ]
+  }
+}

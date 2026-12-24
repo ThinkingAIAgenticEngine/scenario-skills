@@ -1,0 +1,30 @@
+id: ae-analyze-assets-migration
+name: ae-analyze-assets-migration
+kind: scenario
+display_name: DataOps Asset Migration
+description: Migrate reports, clusters and tags per DataOps guidance, verify mappings and compare both versions.
+category: analysis-guides
+tags:
+  - dataops-migration
+  - model-mapping
+  - report-migration
+  - cluster-migration
+  - tag-migration
+  - asset-migration
+  - cross-source-config
+cluster_versions:
+  - "6.0"
+  - "6.1"
+languages:
+  - zh
+  - en
+  - ja
+  - ko
+source:
+  type: skill-hub
+  skill_hub_id: 353
+  version_seq: 1
+owners: []
+status: approved
+translation_status: approved
+updated_at: "2026-12-22T08:22:57.433Z"
